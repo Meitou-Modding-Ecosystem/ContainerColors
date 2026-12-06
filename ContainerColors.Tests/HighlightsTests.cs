@@ -46,8 +46,8 @@ public sealed class HighlightsTests
 
     /// <summary>
     /// Within range of the focus: each container once, then the player's complete storage buildings in green, then the player's complete machines
-    /// and beds and the training dummies in gold; a storage box that is also a machine stays a container; a site still being built, a repaired
-    /// level building and anything out of range are left out.
+    /// with a job and the training dummies in gold; a storage box that is also a machine stays a container; a machine nobody works (a lamp), a
+    /// bed, a site still being built, a repaired level building and anything out of range are left out.
     /// </summary>
     [Fact]
     public void Near_finds_containers_then_usable_furniture_in_range()
@@ -58,9 +58,11 @@ public sealed class HighlightsTests
                 Box("far", Traders, new Vector3(2000, 0, 0))],
             Buildings = [Site("bench", new Vector3(30, 0, 0)), Site("chest", new Vector3(0, 0, 50)), Site("bed", new Vector3(-40, 0, 0)),
                 Site("unbuilt", Vector3.Zero, complete: false), Site("repaired", Vector3.Zero, level: true),
-                Site("far bench", new Vector3(0, 0, 3000)), Site("store", new Vector3(0, 0, -20))],
+                Site("far bench", new Vector3(0, 0, 3000)), Site("store", new Vector3(0, 0, -20)),
+                Site("lamp", new Vector3(10, 0, 0))],
             Machines = [Machine("bench"), Machine("chest"), Machine("unbuilt"), Machine("repaired"), Machine("far bench"),
-                Machine("store") with { IsStorage = true }],
+                Machine("store") with { IsStorage = true },
+                new MachineSnapshot("lamp", "rec", [], null, null, null, 0, 0, 0)],
             Beds = [new BedSpot("bed@bed0", "bed-r", new Vector3(-40, 0, 0), Player), new BedSpot("1.1:house@bed0", "bed-r", Vector3.Zero, Traders)],
             Dummies = [new TrainingSpot("1.1:dummy", "dummy-r", new Vector3(0, 0, -60), Traders, 0)],
         };
@@ -70,7 +72,7 @@ public sealed class HighlightsTests
 
         Assert.Equal(
             [("1.1:house/2", HighlightKind.Theft), ("chest", HighlightKind.Own), ("store", HighlightKind.Own),
-                ("bench", HighlightKind.Furniture), ("bed", HighlightKind.Furniture), ("1.1:dummy", HighlightKind.Furniture)],
+                ("bench", HighlightKind.Furniture), ("1.1:dummy", HighlightKind.Furniture)],
             found);
         Assert.Equal(3, Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, furniture: false).Count);
     }

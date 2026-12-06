@@ -1,7 +1,7 @@
 # Container Colors
 
 Hold Alt and the containers near the middle of the view light up by who owns them: yours green, free to take blue, stealing red. Your
-workbenches, machines and beds, and training dummies, light up gold. A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient)
+furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies light up gold. A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient)
 code mod, GPL-3.0-or-later. How it works: [docs/container-colors.md](docs/container-colors.md).
 
 - Build and run locally with Visual Studio, VS Code or the terminal (this repo's engine or the installed launcher, deployed to the game): [docs/play.md](docs/play.md).

@@ -28,15 +28,12 @@ public enum HighlightKind
 }
 
 /// <summary>
-/// The objects to outline near a point (docs/container-colors.md "What is outlined"), read from the snapshot on screen: each container, and with
-/// furniture on, each machine and bed of the player's buildings and each training dummy, by the placement id the engine outlines it by.
+/// The objects to outline near a point (docs/container-colors.md "What is outlined"), read from the snapshot on screen: each container and the
+/// player's storage buildings, and with furniture on, each of the player's buildings with a job to assign and each training dummy, by the
+/// placement id the engine outlines it by.
 /// </summary>
 public static class Highlights
 {
-    /// <summary>
-    /// The suffix of a bed fixture of a player-built bed (<c>&lt;site&gt;@bed0</c>).
-    /// </summary>
-    const string OwnBedSuffix = "@bed0";
 
     /// <summary>
     /// The player's faction: that of the first player character on screen; -1 with none.
@@ -104,15 +101,16 @@ public static class Highlights
     }
 
     /// <summary>
-    /// The furniture within reach: the player's complete buildings that are a machine or a bed, and the training dummies.
+    /// The furniture within reach: the player's complete buildings with a job to assign (<see cref="JobSites"/>), and the training dummies
+    /// (training is a job). Lamps, generators, batteries and beds have none, so they are left out.
     /// </summary>
     static void AddFurniture(WorldSnapshot snapshot, Vector3 centre, float reach, HashSet<string> seen, List<(string Key, HighlightKind Kind)> found)
     {
-        var usable = UsableSites(snapshot);
+        var jobs = JobSites(snapshot);
         foreach (var b in snapshot.Buildings)
         {
             // Player-built only: a repaired level building (a house) is no furniture.
-            bool own = b.Complete && b.LevelPlacement is null && usable.Contains(b.Id);
+            bool own = b.Complete && b.LevelPlacement is null && jobs.Contains(b.Id);
             if (own && Vector3.DistanceSquared(b.Position, centre) <= reach && seen.Add(b.Id)) found.Add((b.Id, HighlightKind.Furniture));
         }
 
@@ -123,16 +121,15 @@ public static class Highlights
     }
 
     /// <summary>
-    /// The player's sites a character can use: each machine's site and each player-built bed's (its fixture <c>&lt;site&gt;@bed0</c>; a town bed
-    /// names its house, which is no furniture, so it is left out).
+    /// The player's sites with a job to assign: each machine some character works (a crafting or research bench, a farm, a well, a manual
+    /// refinery or loom), never a storage.
     /// </summary>
-    static HashSet<string> UsableSites(WorldSnapshot snapshot)
+    static HashSet<string> JobSites(WorldSnapshot snapshot)
     {
         var sites = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var m in snapshot.Machines) sites.Add(m.Site);
-        foreach (var bed in snapshot.Beds)
+        foreach (var m in snapshot.Machines)
         {
-            if (bed.Id.EndsWith(OwnBedSuffix, StringComparison.Ordinal)) sites.Add(bed.Id[..^OwnBedSuffix.Length]);
+            if (!m.IsStorage && (m.MaxOperators > 0 || m.Operable || m.Craft is not null)) sites.Add(m.Site);
         }
 
         return sites;
