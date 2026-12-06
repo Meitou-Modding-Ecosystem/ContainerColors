@@ -1,0 +1,10 @@
+{
+  "id": "container.colors",
+  "version": "0.1.1",
+  "apiVersion": 2,
+  "gameVersion": ">=0.26.3",
+  "assemblies": [
+    "ContainerColors.dll"
+  ],
+  "entry": "ContainerColors.ContainerColorsMod"
+}

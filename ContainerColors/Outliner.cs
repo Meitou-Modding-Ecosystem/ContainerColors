@@ -1,0 +1,91 @@
+using System.Numerics;
+using Meitou.Modding;
+
+namespace ContainerColors;
+
+/// <summary>
+/// The frame callback: while the Highlight key is held, outlines each container and piece of furniture <see cref="Highlights"/> finds near the
+/// camera's focus in its kind's colour (docs/container-colors.md "Colours").
+/// </summary>
+public sealed class Outliner(ContainerColorsSettings settings, EngineHooks hooks, Action<string>? log = null)
+{
+    /// <summary>
+    /// How many Highlight presses write a line to the log.
+    /// </summary>
+    const int LoggedPresses = 20;
+
+    /// <summary>
+    /// Whether the Highlight key was held last frame.
+    /// </summary>
+    bool _held;
+
+    /// <summary>
+    /// The presses logged so far.
+    /// </summary>
+    int _logged;
+
+    /// <summary>
+    /// A container of the player's faction: green.
+    /// </summary>
+    public static readonly Vector4 OwnColour = new(0.4f, 1f, 0.5f, 1);
+
+    /// <summary>
+    /// A container taken from without stealing (nobody's, a ruin's, a camp's, an ally's that sets no crime): blue.
+    /// </summary>
+    public static readonly Vector4 FreeColour = new(0.45f, 0.75f, 1f, 1);
+
+    /// <summary>
+    /// A container whose take would be a theft: red.
+    /// </summary>
+    public static readonly Vector4 TheftColour = new(1f, 0.3f, 0.22f, 1);
+
+    /// <summary>
+    /// Furniture to use (a crafting bench, a machine, a bed, a training dummy): gold.
+    /// </summary>
+    public static readonly Vector4 FurnitureColour = new(1f, 0.82f, 0.4f, 1);
+
+    /// <summary>
+    /// Once a frame: the outlines, while the setting is on and the Highlight key is held.
+    /// </summary>
+    public void Frame(ModFrame frame)
+    {
+        bool pressed = frame.Highlight && !_held;
+        _held = frame.Highlight;
+        if (!settings.Shown || !frame.Highlight || hooks.Outline is not { } outline) return;
+
+        var snapshot = frame.Snapshot;
+        var theft = hooks.TheftContainers?.Invoke(snapshot);
+        int faction = Highlights.PlayerFaction(snapshot);
+        var found = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, (float)settings.Range, settings.Furniture);
+        int accepted = 0;
+        foreach (var (key, kind) in found)
+        {
+            if (outline(frame, key, ColourOf(kind))) accepted++;
+        }
+
+        if (pressed && log is not null && _logged++ < LoggedPresses) log(Describe(frame, faction, found, accepted));
+    }
+
+    /// <summary>
+    /// One log line for a press: the focus, what the snapshot holds, what was found and outlined, and the first ids.
+    /// </summary>
+    static string Describe(ModFrame frame, int faction, List<(string Key, HighlightKind Kind)> found, int accepted)
+    {
+        var snapshot = frame.Snapshot;
+        var focus = frame.CameraTarget;
+        string first = string.Join(", ", found.Take(5).Select(f => $"{f.Key} {f.Kind}"));
+        return $"alt: faction {faction}, focus ({focus.X:0}, {focus.Y:0}, {focus.Z:0}), {snapshot.Containers.Count} containers, " +
+            $"{snapshot.Buildings.Count} buildings, {snapshot.Machines.Count} machines; {found.Count} found, {accepted} outlined: {first}";
+    }
+
+    /// <summary>
+    /// The outline colour of <paramref name="kind"/>.
+    /// </summary>
+    public static Vector4 ColourOf(HighlightKind kind) => kind switch
+    {
+        HighlightKind.Own => OwnColour,
+        HighlightKind.Free => FreeColour,
+        HighlightKind.Theft => TheftColour,
+        _ => FurnitureColour,
+    };
+}

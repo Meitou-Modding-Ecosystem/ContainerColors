@@ -1,0 +1,108 @@
+using System.Numerics;
+using Meitou.Simulation;
+using Meitou.Simulation.Construction;
+using Meitou.Simulation.Locks;
+using Meitou.Simulation.Production;
+
+namespace ContainerColors.Tests;
+
+/// <summary>
+/// What the mod outlines and in which colour (docs/container-colors.md "What is outlined", "Colours"), on hand-made snapshots.
+/// </summary>
+public sealed class HighlightsTests
+{
+    /// <summary>
+    /// The player's faction in these snapshots.
+    /// </summary>
+    const int Player = 0;
+
+    /// <summary>
+    /// Another faction.
+    /// </summary>
+    const int Traders = 3;
+
+    /// <summary>
+    /// The player's own container is green; another faction's the engine names as theft red, one it does not (an ally's that sets no crime, a
+    /// ruin's) blue, and nobody's blue. Without the engine's list every other faction's container counts as theft.
+    /// </summary>
+    [Fact]
+    public void Containers_are_own_free_or_theft()
+    {
+        var own = Box("own", Player);
+        var shop = Box("shop", Traders);
+        var ally = Box("ally", Traders);
+        var nobody = Box("nobody", -1);
+        IReadOnlySet<string> theft = new HashSet<string> { "shop" };
+
+        Assert.Equal(HighlightKind.Own, Highlights.Classify(own, Player, theft));
+        Assert.Equal(HighlightKind.Theft, Highlights.Classify(shop, Player, theft));
+        Assert.Equal(HighlightKind.Free, Highlights.Classify(ally, Player, theft));
+        Assert.Equal(HighlightKind.Free, Highlights.Classify(nobody, Player, theft));
+
+        Assert.Equal(HighlightKind.Theft, Highlights.Classify(ally, Player, null));
+        Assert.Equal(HighlightKind.Free, Highlights.Classify(nobody, Player, null));
+        Assert.Equal(HighlightKind.Free, Highlights.Classify(nobody, -1, null));   // no player on screen: nobody's is not "own"
+    }
+
+    /// <summary>
+    /// Within range of the focus: each container once, then the player's complete storage buildings in green, then the player's complete machines
+    /// and beds and the training dummies in gold; a storage box that is also a machine stays a container; a site still being built, a repaired
+    /// level building and anything out of range are left out.
+    /// </summary>
+    [Fact]
+    public void Near_finds_containers_then_usable_furniture_in_range()
+    {
+        var snapshot = new WorldSnapshot(0, [])
+        {
+            Containers = [Box("1.1:house/2", Traders, new Vector3(100, 0, 0)), Box("chest", Player, new Vector3(0, 0, 50)),
+                Box("far", Traders, new Vector3(2000, 0, 0))],
+            Buildings = [Site("bench", new Vector3(30, 0, 0)), Site("chest", new Vector3(0, 0, 50)), Site("bed", new Vector3(-40, 0, 0)),
+                Site("unbuilt", Vector3.Zero, complete: false), Site("repaired", Vector3.Zero, level: true),
+                Site("far bench", new Vector3(0, 0, 3000)), Site("store", new Vector3(0, 0, -20))],
+            Machines = [Machine("bench"), Machine("chest"), Machine("unbuilt"), Machine("repaired"), Machine("far bench"),
+                Machine("store") with { IsStorage = true }],
+            Beds = [new BedSpot("bed@bed0", "bed-r", new Vector3(-40, 0, 0), Player), new BedSpot("1.1:house@bed0", "bed-r", Vector3.Zero, Traders)],
+            Dummies = [new TrainingSpot("1.1:dummy", "dummy-r", new Vector3(0, 0, -60), Traders, 0)],
+        };
+        IReadOnlySet<string> theft = new HashSet<string> { "1.1:house/2" };
+
+        var found = Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, furniture: true);
+
+        Assert.Equal(
+            [("1.1:house/2", HighlightKind.Theft), ("chest", HighlightKind.Own), ("store", HighlightKind.Own),
+                ("bench", HighlightKind.Furniture), ("bed", HighlightKind.Furniture), ("1.1:dummy", HighlightKind.Furniture)],
+            found);
+        Assert.Equal(3, Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, furniture: false).Count);
+    }
+
+    /// <summary>
+    /// The colours: own green, free blue, theft red, furniture gold, each at full strength.
+    /// </summary>
+    [Fact]
+    public void Each_kind_has_its_colour()
+    {
+        Assert.Equal(new Vector4(0.4f, 1f, 0.5f, 1), Outliner.ColourOf(HighlightKind.Own));
+        Assert.Equal(new Vector4(0.45f, 0.75f, 1f, 1), Outliner.ColourOf(HighlightKind.Free));
+        Assert.Equal(new Vector4(1f, 0.3f, 0.22f, 1), Outliner.ColourOf(HighlightKind.Theft));
+        Assert.Equal(new Vector4(1f, 0.82f, 0.4f, 1), Outliner.ColourOf(HighlightKind.Furniture));
+    }
+
+    /// <summary>
+    /// A container of <paramref name="owner"/> at <paramref name="at"/>.
+    /// </summary>
+    static ContainerSpot Box(string id, int owner, Vector3 at = default) => new(id, "box-r", at, owner);
+
+    /// <summary>
+    /// A player site of id <paramref name="id"/> at <paramref name="at"/>.
+    /// </summary>
+    static BuildingSnapshot Site(string id, Vector3 at, bool complete = true, bool level = false) =>
+        new(id, "rec", at, Quaternion.Identity, 0, null, Player, 1, 1, [], complete, false)
+        {
+            LevelPlacement = level ? new Meitou.Data.World.BuildingPlacement(new(1, 1), "i", "rec", at, Quaternion.Identity, null, null) : null,
+        };
+
+    /// <summary>
+    /// A machine of site <paramref name="site"/>.
+    /// </summary>
+    static MachineSnapshot Machine(string site) => new(site, "rec", [], null, null, null, 0, 0, 1);
+}

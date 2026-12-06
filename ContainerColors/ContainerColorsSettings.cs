@@ -1,0 +1,30 @@
+using Meitou.Modding;
+
+namespace ContainerColors;
+
+/// <summary>
+/// The mod's settings on the Settings screen's Mods page (docs/container-colors.md "Settings"); the page sets them on the interface's thread and
+/// the frame callback reads them.
+/// </summary>
+public sealed class ContainerColorsSettings
+{
+    /// <summary>
+    /// Whether holding the Highlight key outlines containers at all.
+    /// </summary>
+    [Setting("Container colours", Hint = "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.")]
+    public bool Shown { get; set; } = true;
+
+    /// <summary>
+    /// Whether your crafting benches, machines, beds and the training dummies are outlined in gold too.
+    /// </summary>
+    [Setting("Outline furniture", Hint = "Also outline your workbenches, machines and beds, and training dummies, in gold.",
+        VisibleWhen = nameof(Shown))]
+    public bool Furniture { get; set; } = true;
+
+    /// <summary>
+    /// How far from the camera's focus objects are outlined, in world units.
+    /// </summary>
+    [Setting("Outline range", Hint = "How far from the middle of the view containers and furniture are outlined.", Min = 200, Max = 3000,
+        Step = 100, VisibleWhen = nameof(Shown))]
+    public double Range { get; set; } = 1000;
+}
