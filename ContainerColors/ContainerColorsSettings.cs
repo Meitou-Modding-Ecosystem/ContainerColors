@@ -15,9 +15,9 @@ public sealed class ContainerColorsSettings
     public bool Shown { get; set; } = true;
 
     /// <summary>
-    /// Whether your crafting benches, machines, beds and the training dummies are outlined in gold too.
+    /// Whether your furniture with jobs (crafting and research benches, farms, wells, worked machines) and the training dummies are outlined in gold too.
     /// </summary>
-    [Setting("Outline furniture", Hint = "Also outline your workbenches, machines and beds, and training dummies, in gold.",
+    [Setting("Outline furniture", Hint = "Also outline your furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.",
         VisibleWhen = nameof(Shown))]
     public bool Furniture { get; set; } = true;
 
