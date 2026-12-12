@@ -1,3 +1,4 @@
+using GutenStructure.WhatsNew;
 using Meitou.Modding;
 
 namespace ContainerColors;
@@ -19,7 +20,7 @@ public sealed class ContainerColorsMod : IMod
     public void Initialize(ModContext context)
     {
         var settings = new ContainerColorsSettings();
-        context.AddSettings(settings);
+        WhatsNewWindow.Add(context, context.AddSettings(settings));
 
         var hooks = EngineHooks.Find();
         if (hooks.Outline is null)
