@@ -7,7 +7,7 @@ namespace ContainerColors;
 /// The frame callback: while the Highlight key is held, outlines each container and piece of furniture <see cref="Highlights"/> finds near the
 /// camera's focus in its kind's colour (docs/container-colors.md "Colours").
 /// </summary>
-public sealed class Outliner(ContainerColorsSettings settings, EngineHooks hooks, Action<string>? log = null)
+public sealed class Outliner(ContainerColorsSettings settings, HighlightRange range, EngineHooks hooks, Action<string>? log = null)
 {
     /// <summary>
     /// How many Highlight presses write a line to the log.
@@ -45,18 +45,19 @@ public sealed class Outliner(ContainerColorsSettings settings, EngineHooks hooks
     public static readonly Vector4 FurnitureColour = new(1f, 0.82f, 0.4f, 1);
 
     /// <summary>
-    /// Once a frame: the outlines, while the setting is on and the Highlight key is held.
+    /// Once a frame: the outlines, while the Highlight key is held and containers or machines are on.
     /// </summary>
     public void Frame(ModFrame frame)
     {
         bool pressed = frame.Highlight && !_held;
         _held = frame.Highlight;
-        if (!settings.Shown || !frame.Highlight || hooks.Outline is not { } outline) return;
+        if (!frame.Highlight || hooks.Outline is not { } outline) return;
+        if (!settings.Shown && !settings.Furniture) return;
 
         var snapshot = frame.Snapshot;
         var theft = hooks.TheftContainers?.Invoke(snapshot);
         int faction = Highlights.PlayerFaction(snapshot);
-        var found = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, (float)settings.Range, settings.Furniture);
+        var found = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, range.Objects, settings.Shown, settings.Furniture);
         int accepted = 0;
         foreach (var (key, kind) in found)
         {

@@ -1,7 +1,7 @@
 # Container Colors
 
 While the Highlight key (Alt by default) is held, the mod outlines the containers and usable furniture near the camera's focus, the way the
-game outlines characters with Alt held. Pure code, no records: `ContainerColors.mod` ships empty.
+game outlines characters with Alt held, and can scale how far Alt reaches. Pure code, no records: `ContainerColors.mod` ships empty.
 
 ## Colours
 
@@ -17,19 +17,24 @@ steal roll and a blue one never does.
 
 ## What is outlined
 
-- Every container within **Outline range** of the camera's focus, once. A storage box that is also a machine counts as a container.
-- Your complete storage buildings (boxes, chests, shelves) in green: their items are the machine's storage, so the game lists them as machines, not containers.
-- With **Outline furniture** on: each of your complete player-built buildings with a job to assign (a machine someone works, a crafting or
+- With **Outline containers** on: every container within range of the camera's focus, once. A storage box that is also a machine counts as a
+  container. Your complete storage buildings (boxes, chests, shelves) in green: their items are the machine's storage, so the game lists them
+  as machines, not containers.
+- With **Outline machines** on: each of your complete player-built buildings with a job to assign (a machine someone works, a crafting or
   research bench, a farm, a well), and each training dummy. Lamps, generators, batteries and beds have no job and aren't outlined.
+- Characters are the game's own Alt outlines; **Outline characters** off leaves only the one under the pointer.
 - Only what the view draws gets an outline: furniture inside a closed building seen from outside has none until the roof opens.
+
+The range is the game's Highlight range setting (Advanced, default 1000) times **Highlight range**, for objects and characters alike.
 
 ## Settings
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Container colours | on | Alt outlines containers at all |
-| Outline furniture | on | furniture with jobs in gold too |
-| Outline range | 1000 | how far from the middle of the view, 200 to 3000 |
+| Outline containers | on | Alt outlines containers and your storage buildings |
+| Outline machines | on | Alt outlines your machines and furniture with jobs in gold |
+| Outline characters | on | Alt outlines characters (shown only on a game with the Highlight range filter) |
+| Highlight range | 1 | how many times the game's Highlight range Alt reaches, 1 to 5 in steps of 0.5 |
 
 ## Engine hooks
 
@@ -38,8 +43,9 @@ Found by reflection (`ContainerColors/EngineHooks.cs`), so the mod loads on any 
 - `ModFrame.Outline(string, Vector4)` outlines an object for one frame (MeitouClient docs/modding.md "Object outlines"). Without it the mod
   logs once and outlines nothing.
 - `WorldSnapshot.TheftContainers` names the theft containers. Without it every other faction's container shows red.
-
-Both come from MeitouClientSandbox PR 202, not yet upstream.
+- `ModContext.AddHighlightReachFilter(Func<float, float>)` changes the characters' Alt range (MeitouClient docs/modding.md "Highlight range";
+  MeitouClientSandbox PR 254, not yet upstream). Without it the characters keep the game's range and their switch is hidden, and objects reach
+  1000 times the scale.
 
 ## Log
 
