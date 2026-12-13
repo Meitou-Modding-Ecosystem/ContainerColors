@@ -68,13 +68,18 @@ public sealed class HighlightsTests
         };
         IReadOnlySet<string> theft = new HashSet<string> { "1.1:house/2" };
 
-        var found = Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, furniture: true);
+        var found = Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, containers: true, furniture: true);
 
         Assert.Equal(
             [("1.1:house/2", HighlightKind.Theft), ("chest", HighlightKind.Own), ("store", HighlightKind.Own),
                 ("bench", HighlightKind.Furniture), ("1.1:dummy", HighlightKind.Furniture)],
             found);
-        Assert.Equal(3, Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, furniture: false).Count);
+        Assert.Equal(3, Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, containers: true, furniture: false).Count);
+        Assert.Equal(
+            [("bench", HighlightKind.Furniture), ("1.1:dummy", HighlightKind.Furniture)],
+            Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, containers: false, furniture: true));
+        Assert.Empty(Highlights.Near(snapshot, Player, theft, Vector3.Zero, 1000, containers: false, furniture: false));
+        Assert.Contains(("far", HighlightKind.Theft), Highlights.Near(snapshot, Player, null, Vector3.Zero, 2000, containers: true, furniture: false));
     }
 
     /// <summary>

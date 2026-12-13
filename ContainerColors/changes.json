@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.3.0",
+    "lines": [
+      "A Highlight range slider makes Alt reach up to five times as far.",
+      "Containers, machines and characters each have their own switch."
+    ]
+  },
+  {
     "version": "0.2.2",
     "lines": [
       "A What's new window lists what changed since the version you last played, once per update."
