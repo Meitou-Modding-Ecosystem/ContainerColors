@@ -49,24 +49,34 @@ public static class Highlights
     }
 
     /// <summary>
-    /// The objects within <paramref name="range"/> of <paramref name="centre"/> to outline, each once: the containers first (a storage box that
-    /// is also a machine is a container), then, with <paramref name="furniture"/>, the furniture.
+    /// The objects within <paramref name="range"/> of <paramref name="centre"/> to outline, each once: with <paramref name="containers"/> the
+    /// containers and the player's storage buildings first (a storage box that is also a machine is a container), then, with
+    /// <paramref name="furniture"/>, the machines and furniture with jobs.
     /// </summary>
     public static List<(string Key, HighlightKind Kind)> Near(WorldSnapshot snapshot, int playerFaction, IReadOnlySet<string>? theft,
-        Vector3 centre, float range, bool furniture)
+        Vector3 centre, float range, bool containers, bool furniture)
     {
         var found = new List<(string Key, HighlightKind Kind)>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
         float reach = range * range;
 
+        if (containers) AddContainers(snapshot, playerFaction, theft, centre, reach, seen, found);
+        if (furniture) AddFurniture(snapshot, centre, reach, seen, found);
+        return found;
+    }
+
+    /// <summary>
+    /// The containers within reach, then the player's storage buildings (<see cref="AddOwnStorage"/>).
+    /// </summary>
+    static void AddContainers(WorldSnapshot snapshot, int playerFaction, IReadOnlySet<string>? theft, Vector3 centre, float reach,
+        HashSet<string> seen, List<(string Key, HighlightKind Kind)> found)
+    {
         foreach (var c in snapshot.Containers)
         {
             if (Vector3.DistanceSquared(c.Position, centre) <= reach && seen.Add(c.Id)) found.Add((c.Id, Classify(c, playerFaction, theft)));
         }
 
         AddOwnStorage(snapshot, centre, reach, seen, found);
-        if (furniture) AddFurniture(snapshot, centre, reach, seen, found);
-        return found;
     }
 
     /// <summary>
