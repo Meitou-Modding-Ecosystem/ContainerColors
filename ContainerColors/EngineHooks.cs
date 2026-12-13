@@ -7,9 +7,10 @@ namespace ContainerColors;
 
 /// <summary>
 /// The engine calls the mod needs that not every Meitou build has (docs/container-colors.md "Engine hooks"), found by reflection so the mod loads
-/// on any game from its floor: <c>ModFrame.Outline(string, Vector4)</c> to outline an object, and <c>WorldSnapshot.TheftContainers</c> to tell a
-/// theft container from a free one. Without the first the mod outlines nothing; without the second every other faction's container counts as
-/// theft.
+/// on any game from its floor: <c>ModFrame.Outline(string, Vector4)</c> to outline an object, <c>WorldSnapshot.TheftContainers</c> to tell a
+/// theft container from a free one, and <c>ModContext.AddHighlightReachFilter(Func&lt;float, float&gt;)</c> to change the characters' outlines.
+/// Without the first the mod outlines nothing; without the second every other faction's container counts as theft; without the third the
+/// characters keep the game's range.
 /// </summary>
 public sealed class EngineHooks
 {
@@ -24,18 +25,24 @@ public sealed class EngineHooks
     public Func<WorldSnapshot, IReadOnlySet<string>>? TheftContainers { get; }
 
     /// <summary>
-    /// The hooks found on <paramref name="frame"/> and <paramref name="snapshot"/>.
+    /// Registers a filter on the Highlight key's character range; null without the hook.
     /// </summary>
-    public EngineHooks(Type frame, Type snapshot)
+    public Action<ModContext, Func<float, float>>? AddHighlightReachFilter { get; }
+
+    /// <summary>
+    /// The hooks found on <paramref name="frame"/>, <paramref name="snapshot"/> and <paramref name="context"/>.
+    /// </summary>
+    public EngineHooks(Type frame, Type snapshot, Type context)
     {
         Outline = OutlineOf(frame);
         TheftContainers = TheftContainersOf(snapshot);
+        AddHighlightReachFilter = HighlightReachFilterOf(context);
     }
 
     /// <summary>
     /// The hooks of the running game.
     /// </summary>
-    public static EngineHooks Find() => new(typeof(ModFrame), typeof(WorldSnapshot));
+    public static EngineHooks Find() => new(typeof(ModFrame), typeof(WorldSnapshot), typeof(ModContext));
 
     /// <summary>
     /// The public <c>bool Outline(string, Vector4)</c> of <paramref name="frame"/> as a delegate; null when it has none or the type is not
@@ -60,5 +67,18 @@ public sealed class EngineHooks
         if (getter.DeclaringType != typeof(WorldSnapshot)) return null;
 
         return getter.CreateDelegate<Func<WorldSnapshot, IReadOnlySet<string>>>();
+    }
+
+    /// <summary>
+    /// The public <c>void AddHighlightReachFilter(Func&lt;float, float&gt;)</c> of <paramref name="context"/> as a delegate; null when it has none
+    /// or the type is not <see cref="ModContext"/>.
+    /// </summary>
+    static Action<ModContext, Func<float, float>>? HighlightReachFilterOf(Type context)
+    {
+        var flags = BindingFlags.Public | BindingFlags.Instance;
+        var method = context.GetMethod("AddHighlightReachFilter", flags, [typeof(Func<float, float>)]);
+        if (method is null || method.ReturnType != typeof(void) || method.DeclaringType != typeof(ModContext)) return null;
+
+        return method.CreateDelegate<Action<ModContext, Func<float, float>>>();
     }
 }
