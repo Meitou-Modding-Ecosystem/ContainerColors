@@ -2,7 +2,8 @@
   {
     "version": "0.4.0",
     "lines": [
-      "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow. A switch turns it off."
+      "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow. A switch turns it off.",
+      "Works with Meitou 0.27.0 and newer again."
     ]
   },
   {
