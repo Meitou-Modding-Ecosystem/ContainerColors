@@ -2,15 +2,17 @@ using System.Numerics;
 using System.Reflection;
 using Meitou.Modding;
 using Meitou.Simulation;
+using Meitou.Simulation.Locks;
 
 namespace ContainerColors;
 
 /// <summary>
 /// The engine calls the mod needs that not every Meitou build has (docs/container-colors.md "Engine hooks"), found by reflection so the mod loads
 /// on any game from its floor: <c>ModFrame.Outline(string, Vector4)</c> to outline an object, <c>WorldSnapshot.TheftContainers</c> to tell a
-/// theft container from a free one, and <c>ModContext.AddHighlightReachFilter(Func&lt;float, float&gt;)</c> to change the characters' outlines.
-/// Without the first the mod outlines nothing; without the second every other faction's container counts as theft; without the third the
-/// characters keep the game's range.
+/// theft container from a free one, <c>ModContext.AddHighlightReachFilter(Func&lt;float, float&gt;)</c> to change the characters' outlines, and
+/// <c>WorldSnapshot.RentableBeds</c> with <c>BedSpot.Piece</c> to outline the beds the player would rent. Without the first the mod outlines
+/// nothing; without the second every other faction's container counts as theft; without the third the characters keep the game's range; without
+/// the last no bed is outlined.
 /// </summary>
 public sealed class EngineHooks
 {
@@ -30,19 +32,35 @@ public sealed class EngineHooks
     public Action<ModContext, Func<float, float>>? AddHighlightReachFilter { get; }
 
     /// <summary>
-    /// The hooks found on <paramref name="frame"/>, <paramref name="snapshot"/> and <paramref name="context"/>.
+    /// The beds the player's faction would pay rent for, by bed id, with the rent; null without the hook.
     /// </summary>
-    public EngineHooks(Type frame, Type snapshot, Type context)
+    public Func<WorldSnapshot, IReadOnlyDictionary<string, int>>? RentableBeds { get; }
+
+    /// <summary>
+    /// The object a bed is drawn as, which outlines it; null without the hook.
+    /// </summary>
+    public Func<BedSpot, string>? BedPiece { get; }
+
+    /// <summary>
+    /// The hooks found on <paramref name="frame"/>, <paramref name="snapshot"/>, <paramref name="context"/> and <paramref name="bed"/>.
+    /// </summary>
+    public EngineHooks(Type frame, Type snapshot, Type context, Type bed)
     {
         Outline = OutlineOf(frame);
         TheftContainers = TheftContainersOf(snapshot);
         AddHighlightReachFilter = HighlightReachFilterOf(context);
+        var rentable = Getter<WorldSnapshot, IReadOnlyDictionary<string, int>>(snapshot, "RentableBeds");
+        var piece = Getter<BedSpot, string>(bed, "Piece");
+        if (rentable is null || piece is null) return;
+
+        RentableBeds = rentable;
+        BedPiece = piece;
     }
 
     /// <summary>
     /// The hooks of the running game.
     /// </summary>
-    public static EngineHooks Find() => new(typeof(ModFrame), typeof(WorldSnapshot), typeof(ModContext));
+    public static EngineHooks Find() => new(typeof(ModFrame), typeof(WorldSnapshot), typeof(ModContext), typeof(BedSpot));
 
     /// <summary>
     /// The public <c>bool Outline(string, Vector4)</c> of <paramref name="frame"/> as a delegate; null when it has none or the type is not
@@ -80,5 +98,18 @@ public sealed class EngineHooks
         if (method is null || method.ReturnType != typeof(void) || method.DeclaringType != typeof(ModContext)) return null;
 
         return method.CreateDelegate<Action<ModContext, Func<float, float>>>();
+    }
+
+    /// <summary>
+    /// The public getter <paramref name="name"/> of type <typeparamref name="TValue"/> that <paramref name="type"/> declares as
+    /// <typeparamref name="TOwner"/>, as a delegate; null when it has none or the type is another.
+    /// </summary>
+    static Func<TOwner, TValue>? Getter<TOwner, TValue>(Type type, string name)
+    {
+        var property = type.GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
+        if (property?.GetMethod is not { } getter || property.PropertyType != typeof(TValue)) return null;
+        if (getter.DeclaringType != typeof(TOwner)) return null;
+
+        return getter.CreateDelegate<Func<TOwner, TValue>>();
     }
 }
