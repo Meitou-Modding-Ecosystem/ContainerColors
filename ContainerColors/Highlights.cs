@@ -25,7 +25,16 @@ public enum HighlightKind
     /// Furniture to use.
     /// </summary>
     Furniture,
+    /// <summary>
+    /// A bed the player would pay rent to sleep in.
+    /// </summary>
+    RentableBed,
 }
+
+/// <summary>
+/// The beds to outline as rentable (<see cref="Highlights.Near"/>): the engine's rents by bed id and how a bed names the object it is drawn as.
+/// </summary>
+public sealed record RentableBeds(IReadOnlyDictionary<string, int> Rents, Func<BedSpot, string> Piece);
 
 /// <summary>
 /// The objects to outline near a point (docs/container-colors.md "What is outlined"), read from the snapshot on screen: each container and the
@@ -50,11 +59,12 @@ public static class Highlights
 
     /// <summary>
     /// The objects within <paramref name="range"/> of <paramref name="centre"/> to outline, each once: with <paramref name="containers"/> the
-    /// containers and the player's storage buildings first (a storage box that is also a machine is a container), then, with
-    /// <paramref name="furniture"/>, the machines and furniture with jobs (never a container, even with <paramref name="containers"/> off).
+    /// containers and the player's storage buildings first (a storage box that is also a machine is a container), then the beds
+    /// <paramref name="beds"/> names as rentable, then, with <paramref name="furniture"/>, the machines and furniture with jobs (never a container,
+    /// even with <paramref name="containers"/> off).
     /// </summary>
     public static List<(string Key, HighlightKind Kind)> Near(WorldSnapshot snapshot, int playerFaction, IReadOnlySet<string>? theft,
-        Vector3 centre, float range, bool containers, bool furniture)
+        Vector3 centre, float range, bool containers, bool furniture, RentableBeds? beds = null)
     {
         var found = new List<(string Key, HighlightKind Kind)>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -62,6 +72,7 @@ public static class Highlights
 
         if (containers) AddContainers(snapshot, playerFaction, theft, centre, reach, seen, found);
         else seen.UnionWith(snapshot.Containers.Select(c => c.Id));   // a storage box that is also a machine stays a container, unlit
+        if (beds is not null) AddRentableBeds(snapshot, beds, centre, reach, seen, found);
         if (furniture) AddFurniture(snapshot, centre, reach, seen, found);
         return found;
     }
@@ -90,6 +101,23 @@ public static class Highlights
 
         bool steals = theft is null ? c.Owner >= 0 : theft.Contains(c.Id);
         return steals ? HighlightKind.Theft : HighlightKind.Free;
+    }
+
+    /// <summary>
+    /// The rentable beds within reach, each by the object it is drawn as (one with none is left out).
+    /// </summary>
+    static void AddRentableBeds(WorldSnapshot snapshot, RentableBeds beds, Vector3 centre, float reach, HashSet<string> seen,
+        List<(string Key, HighlightKind Kind)> found)
+    {
+        if (beds.Rents.Count == 0) return;
+
+        foreach (var b in snapshot.Beds)
+        {
+            if (!beds.Rents.ContainsKey(b.Id) || Vector3.DistanceSquared(b.Position, centre) > reach) continue;
+
+            string piece = beds.Piece(b);
+            if (piece.Length > 0 && seen.Add(piece)) found.Add((piece, HighlightKind.RentableBed));
+        }
     }
 
     /// <summary>
