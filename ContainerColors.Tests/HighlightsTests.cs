@@ -83,6 +83,30 @@ public sealed class HighlightsTests
     }
 
     /// <summary>
+    /// Only the beds the engine names as rentable are outlined, in yellow, by the object each is drawn as, within range and each once; a bed whose
+    /// object is not known is left out, and nothing is outlined without the engine's list.
+    /// </summary>
+    [Fact]
+    public void Rentable_beds_are_outlined_by_their_drawn_object()
+    {
+        var snapshot = new WorldSnapshot(0, [])
+        {
+            Beds = [new BedSpot("inn@bed0", "bed-r", new Vector3(20, 0, 0), Traders), new BedSpot("inn@bed1", "bed-r", new Vector3(25, 0, 0), Traders),
+                new BedSpot("home@bed0", "bed-r", Vector3.Zero, Traders), new BedSpot("far@bed0", "bed-r", new Vector3(3000, 0, 0), Traders),
+                new BedSpot("odd@bed0", "bed-r", Vector3.Zero, Traders)],
+        };
+        var pieces = new Dictionary<string, string> { ["inn@bed0"] = "inn/3", ["inn@bed1"] = "inn/4", ["far@bed0"] = "far/1", ["odd@bed0"] = "" };
+        var rents = new Dictionary<string, int> { ["inn@bed0"] = 25, ["inn@bed1"] = 25, ["far@bed0"] = 25, ["odd@bed0"] = 25 };
+        var beds = new RentableBeds(rents, b => pieces.GetValueOrDefault(b.Id, ""));
+
+        var found = Highlights.Near(snapshot, Player, null, Vector3.Zero, 1000, containers: false, furniture: false, beds);
+
+        Assert.Equal([("inn/3", HighlightKind.RentableBed), ("inn/4", HighlightKind.RentableBed)], found);
+        Assert.Empty(Highlights.Near(snapshot, Player, null, Vector3.Zero, 1000, containers: false, furniture: false));
+        Assert.Equal(new Vector4(1f, 1f, 0.2f, 1), Outliner.ColourOf(HighlightKind.RentableBed));
+    }
+
+    /// <summary>
     /// The colours: own green, free blue, theft red, furniture gold, each at full strength.
     /// </summary>
     [Fact]

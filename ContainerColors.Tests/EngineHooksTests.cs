@@ -27,11 +27,31 @@ public sealed class EngineHooksTests
     [Fact]
     public void A_game_without_the_hooks_gives_none()
     {
-        var hooks = new EngineHooks(typeof(object), typeof(object), typeof(object));
+        var hooks = new EngineHooks(typeof(object), typeof(object), typeof(object), typeof(object));
 
         Assert.Null(hooks.Outline);
         Assert.Null(hooks.TheftContainers);
         Assert.Null(hooks.AddHighlightReachFilter);
+        Assert.Null(hooks.RentableBeds);
+        Assert.Null(hooks.BedPiece);
+    }
+
+    /// <summary>
+    /// An engine that names rentable beds and their drawn objects (MeitouClientSandbox PR 258) has both found, and the piece read is the bed's own;
+    /// skipped on one without them.
+    /// </summary>
+    [Fact]
+    public void The_rentable_bed_hooks_are_found_where_the_engine_has_them()
+    {
+        bool has = typeof(WorldSnapshot).GetProperty("RentableBeds") is not null
+            && typeof(Meitou.Simulation.Locks.BedSpot).GetProperty("Piece") is not null;
+        Assert.SkipWhen(!has, "this engine has no WorldSnapshot.RentableBeds or BedSpot.Piece yet (MeitouClientSandbox PR 258, not upstream)");
+        var hooks = EngineHooks.Find();
+        var bed = new Meitou.Simulation.Locks.BedSpot("house@bed0", "rec", System.Numerics.Vector3.Zero);
+        object? own = typeof(Meitou.Simulation.Locks.BedSpot).GetProperty("Piece")!.GetValue(bed);
+
+        Assert.NotNull(hooks.RentableBeds);
+        Assert.Equal(own, hooks.BedPiece!(bed));
     }
 
     /// <summary>

@@ -45,19 +45,26 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     public static readonly Vector4 FurnitureColour = new(1f, 0.82f, 0.4f, 1);
 
     /// <summary>
-    /// Once a frame: the outlines, while the Highlight key is held and containers or machines are on.
+    /// A bed the player would pay rent to sleep in: yellow.
+    /// </summary>
+    public static readonly Vector4 RentableBedColour = new(1f, 1f, 0.2f, 1);
+
+    /// <summary>
+    /// Once a frame: the outlines, while the Highlight key is held and containers, beds or machines are on.
     /// </summary>
     public void Frame(ModFrame frame)
     {
         bool pressed = frame.Highlight && !_held;
         _held = frame.Highlight;
         if (!frame.Highlight || hooks.Outline is not { } outline) return;
-        if (!settings.Shown && !settings.Furniture) return;
+        bool beds = settings.RentableBeds && hooks.RentableBeds is not null;
+        if (!settings.Shown && !settings.Furniture && !beds) return;
 
         var snapshot = frame.Snapshot;
         var theft = hooks.TheftContainers?.Invoke(snapshot);
         int faction = Highlights.PlayerFaction(snapshot);
-        var found = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, range.Objects, settings.Shown, settings.Furniture);
+        var rentable = beds ? new RentableBeds(hooks.RentableBeds!(snapshot), hooks.BedPiece!) : null;
+        var found = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, range.Objects, settings.Shown, settings.Furniture, rentable);
         int accepted = 0;
         foreach (var (key, kind) in found)
         {
@@ -87,6 +94,7 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
         HighlightKind.Own => OwnColour,
         HighlightKind.Free => FreeColour,
         HighlightKind.Theft => TheftColour,
+        HighlightKind.RentableBed => RentableBedColour,
         _ => FurnitureColour,
     };
 }
