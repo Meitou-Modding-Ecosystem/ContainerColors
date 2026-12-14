@@ -23,6 +23,7 @@ public sealed class ContainerColorsMod : IMod
         var settings = new ContainerColorsSettings();
         var hooks = EngineHooks.Find();
         settings.CharacterHook = hooks.AddHighlightReachFilter is not null;
+        settings.RentableBedHook = hooks.RentableBeds is not null;
         WhatsNewWindow.Add(context, context.AddSettings(settings));
 
         var range = new HighlightRange(settings);

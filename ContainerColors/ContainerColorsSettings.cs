@@ -22,6 +22,14 @@ public sealed class ContainerColorsSettings
     public bool Furniture { get; set; } = true;
 
     /// <summary>
+    /// Whether the beds you would pay rent to sleep in (an inn's or a bar's) are outlined in yellow. Shown only on a game that names them
+    /// (<see cref="RentableBedHook"/>).
+    /// </summary>
+    [Setting("Outline rentable beds", Hint = "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.",
+        VisibleWhen = nameof(RentableBedHook))]
+    public bool RentableBeds { get; set; } = true;
+
+    /// <summary>
     /// Whether holding the Highlight key outlines characters, as the game does; off leaves only the one under the pointer. Shown only on a game
     /// that lets mods change the character outlines (<see cref="CharacterHook"/>).
     /// </summary>
@@ -40,6 +48,12 @@ public sealed class ContainerColorsSettings
     /// Whether the game lets mods change the Highlight key's character outlines (ModContext.AddHighlightReachFilter); set by the mod, never shown.
     /// </summary>
     public bool CharacterHook { get; set; }
+
+    /// <summary>
+    /// Whether the game names the beds the player would rent and the object each bed is drawn as (WorldSnapshot.RentableBeds, BedSpot.Piece); set
+    /// by the mod, never shown.
+    /// </summary>
+    public bool RentableBedHook { get; set; }
 
     /// <summary>
     /// The mod version whose What's new window the player closed ("" for none; GutenStructure docs/whats-new.md). Never shown in the menu.

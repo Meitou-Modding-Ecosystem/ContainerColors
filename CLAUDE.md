@@ -74,4 +74,5 @@ A `needs-release` label means the merged change only reaches players after promo
   containers by ownership and usable furniture. Pure code, no records (`ContainerColors.mod` ships empty). No frameworks: `engine` follows the
   newest upstream tag (`engine-update.yml`).
 - It needs `ModFrame.Outline` and `WorldSnapshot.TheftContainers` (upstream), and changes the characters' Alt range through
-  `ModContext.AddHighlightReachFilter` (MeitouClientSandbox PR 254, not yet upstream); all found by reflection in `ContainerColors/EngineHooks.cs`.
+  `ModContext.AddHighlightReachFilter` (MeitouClientSandbox PR 254), and outlines rentable beds through `WorldSnapshot.RentableBeds` and
+  `BedSpot.Piece` (PR 258); none of these three is upstream yet. All are found by reflection in `ContainerColors/EngineHooks.cs`.
