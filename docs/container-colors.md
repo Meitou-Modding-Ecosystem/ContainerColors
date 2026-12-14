@@ -1,7 +1,7 @@
 # Container Colors
 
 While the Highlight key (Alt by default) is held, the mod outlines the containers and usable furniture near the camera's focus, the way the
-game outlines characters with Alt held, and can scale how far Alt reaches. Pure code, no records: `ContainerColors.mod` ships empty.
+game outlines characters with Alt held, and can scale how far its own outlines reach. Pure code, no records: `ContainerColors.mod` ships empty.
 
 ## Colours
 
@@ -25,10 +25,11 @@ steal roll and a blue one never does.
   research bench, a farm, a well), and each training dummy. Lamps, generators, batteries and beds have no job and aren't outlined.
 - With **Outline rentable beds** on: each bed the game would charge you rent for (MeitouClient `BedSystem.Cost` above 0), outlined as the bed
   itself, not its house.
-- Characters are the game's own Alt outlines; **Outline characters** off leaves only the one under the pointer.
+- Characters keep the game's own Alt outlines and range.
 - Only what the view draws gets an outline: furniture inside a closed building seen from outside has none until the roof opens.
 
-The range is the game's Highlight range setting (Advanced, default 1000) times **Highlight range**, for objects and characters alike.
+The range is the game's default Highlight range (1000) times **Highlight range**. Mods can't change the characters' range: it is the
+player's Highlight range setting (Advanced).
 
 ## Settings
 
@@ -37,8 +38,7 @@ The range is the game's Highlight range setting (Advanced, default 1000) times *
 | Outline containers | on | Alt outlines containers and your storage buildings |
 | Outline machines | on | Alt outlines your machines and furniture with jobs in gold |
 | Outline rentable beds | on | Alt outlines the beds you can rent in yellow (shown only on a game that names them) |
-| Outline characters | on | Alt outlines characters (shown only on a game with the Highlight range filter) |
-| Highlight range | 1 | how many times the game's Highlight range Alt reaches, 1 to 5 in steps of 0.5 |
+| Highlight range | 1 | how many times the game's default Highlight range (1000) Alt reaches for the mod's outlines, 1 to 5 in steps of 0.5 |
 
 ## Engine hooks
 
@@ -47,9 +47,6 @@ Found by reflection (`ContainerColors/EngineHooks.cs`), so the mod loads on any 
 - `ModFrame.Outline(string, Vector4)` outlines an object for one frame (MeitouClient docs/modding.md "Object outlines"). Without it the mod
   logs once and outlines nothing.
 - `WorldSnapshot.TheftContainers` names the theft containers. Without it every other faction's container shows red.
-- `ModContext.AddHighlightReachFilter(Func<float, float>)` changes the characters' Alt range (MeitouClient docs/modding.md "Highlight range";
-  MeitouClientSandbox PR 254, not yet upstream). Without it the characters keep the game's range and their switch is hidden, and objects reach
-  1000 times the scale.
 - `WorldSnapshot.RentableBeds` names the beds the player's faction would rent, and `BedSpot.Piece` the object each bed is drawn as (MeitouClient
   docs/modding.md "Object outlines"; MeitouClientSandbox PR 258, not yet upstream). Without both no bed is outlined and the switch is hidden.
 

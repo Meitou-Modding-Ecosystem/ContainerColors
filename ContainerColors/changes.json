@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.4.1",
+    "lines": [
+      "The characters switch is gone: Alt outlines characters as the game does, at its own Highlight range. The slider reaches containers, beds and machines."
+    ]
+  },
+  {
     "version": "0.4.0",
     "lines": [
       "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow. A switch turns it off."
