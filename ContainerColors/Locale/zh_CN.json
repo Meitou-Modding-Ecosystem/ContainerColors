@@ -1,0 +1,12 @@
+{
+  "Outline containers": "容器描边",
+  "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.": "按住 Alt 为附近的容器描边：自己的为绿色，可随意拿取的为蓝色，属于偷窃的为红色。",
+  "Outline machines": "机器描边",
+  "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "按住 Alt 以金色为你有工作的机器和家具（制作台、研究台、农田、水井、有人操作的机器）以及训练假人描边。",
+  "Outline rentable beds": "可租床位描边",
+  "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "按住 Alt 以黄色为旅店和酒吧里可付费睡觉的床描边。",
+  "Outline characters": "角色描边",
+  "Hold Alt to outline nearby characters, as the game does. Off outlines only the one under the pointer.": "按住 Alt 像游戏原本那样为附近角色描边。关闭时只为指针下的角色描边。",
+  "Highlight range": "高亮范围",
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "将 Alt 描边距画面中心的范围放大若干倍，最多为游戏高亮范围的五倍。范围过大可能会在拥挤的城镇中降低帧率。"
+}
