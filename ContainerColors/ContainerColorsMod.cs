@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using GutenStructure.WhatsNew;
 using Meitou.Modding;
 
@@ -20,6 +21,7 @@ public sealed class ContainerColorsMod : IMod
     /// </summary>
     public void Initialize(ModContext context)
     {
+        ModText.Register(context);
         var settings = new ContainerColorsSettings();
         var hooks = EngineHooks.Find();
         settings.CharacterHook = hooks.AddHighlightReachFilter is not null;
