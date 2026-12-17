@@ -1,0 +1,7 @@
+It's hard enough picking out the loot chests from the dusty world of Kenshi normally, it's harder when shadows and raytracing make everything look so realistically desolate. If you're like me and your wife doesn't let you pick out your own pants because 'that's not black, that's navy', then this mod is for you!
+
+Hold Alt to outline the containers near your view. Green: yours. Blue: free to take, nobody minds. Red: taking from it is theft. Gold: furniture with jobs, like crafting and research benches, farms and training dummies.
+
+A Meitou code mod.
+
+https://github.com/Meitou-Modding-Ecosystem/ContainerColors

@@ -1,0 +1,12 @@
+{
+  "Outline containers": "Evidenzia i contenitori",
+  "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.": "Tieni premuto Alt per evidenziare i contenitori vicini: i tuoi in verde, quelli liberi in blu, il furto in rosso.",
+  "Outline machines": "Evidenzia le macchine",
+  "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "Tieni premuto Alt per evidenziare in oro le tue macchine e i mobili con un lavoro (banchi di lavoro e di ricerca, campi, pozzi, macchine in uso) e i manichini da addestramento.",
+  "Outline rentable beds": "Evidenzia i letti in affitto",
+  "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Tieni premuto Alt per evidenziare in giallo i letti di locande e bar in cui puoi pagare per dormire.",
+  "Outline characters": "Evidenzia i personaggi",
+  "Hold Alt to outline nearby characters, as the game does. Off outlines only the one under the pointer.": "Tieni premuto Alt per evidenziare i personaggi vicini, come fa il gioco. Disattivato, evidenzia solo quello sotto il puntatore.",
+  "Highlight range": "Raggio di evidenziazione",
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Moltiplica la distanza dal centro della visuale entro cui Alt evidenzia le cose, fino a cinque volte il raggio di evidenziazione del gioco. Un raggio ampio può abbassare il frame rate nelle città affollate."
+}
