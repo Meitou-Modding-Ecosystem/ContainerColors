@@ -1,0 +1,10 @@
+{
+  "Outline containers": "보관함 윤곽선",
+  "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.": "Alt를 누르고 있으면 근처 보관함에 윤곽선을 그린다. 내 것은 초록, 자유롭게 가져갈 수 있는 것은 파랑, 훔치는 것은 빨강.",
+  "Outline machines": "기계 윤곽선",
+  "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "Alt를 누르고 있으면 작업이 있는 내 기계와 가구(제작대, 연구대, 농장, 우물, 누군가 다루는 기계)와 훈련용 허수아비에 금색 윤곽선을 그린다.",
+  "Outline rentable beds": "대여 가능한 침대 윤곽선",
+  "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Alt를 누르고 있으면 여관과 술집에서 돈을 내고 잘 수 있는 침대에 노란 윤곽선을 그린다.",
+  "Highlight range": "강조 범위",
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Alt로 윤곽선을 그리는 범위를 화면 중앙 기준으로 몇 배로 늘릴지 정한다. 게임 강조 범위의 최대 5배. 범위가 넓으면 붐비는 마을에서 프레임이 떨어질 수 있다."
+}

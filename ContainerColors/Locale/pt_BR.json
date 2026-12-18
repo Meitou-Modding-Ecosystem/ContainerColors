@@ -1,0 +1,10 @@
+{
+  "Outline containers": "Contornar recipientes",
+  "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.": "Segure Alt para contornar recipientes próximos: os seus em verde, os livres em azul, os de roubo em vermelho.",
+  "Outline machines": "Contornar máquinas",
+  "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "Segure Alt para contornar em dourado suas máquinas e móveis com trabalho (bancadas de criação e pesquisa, plantações, poços, máquinas operadas) e bonecos de treino.",
+  "Outline rentable beds": "Contornar camas de aluguel",
+  "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Segure Alt para contornar em amarelo as camas de estalagens e bares onde dá para pagar para dormir.",
+  "Highlight range": "Alcance do destaque",
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Multiplica até onde, a partir do centro da visão, o Alt contorna as coisas, até cinco vezes o alcance de destaque do jogo. Um alcance grande pode baixar a taxa de quadros em cidades cheias."
+}

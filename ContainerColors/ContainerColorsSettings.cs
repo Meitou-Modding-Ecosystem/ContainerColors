@@ -32,7 +32,7 @@ public sealed class ContainerColorsSettings
     /// <summary>
     /// How many times the game's default Highlight range the Highlight key reaches for the mod's outlines, 1 to 5.
     /// </summary>
-    [Setting("Highlight range", Hint = "Multiplies how far from the middle of the view Alt outlines containers, beds and machines, up to five times the game's default Highlight range. Characters keep the game's own range. A long range can lower the frame rate in crowded towns.",
+    [Setting("Highlight range", Hint = "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.",
         Min = HighlightRange.MinScale, Max = HighlightRange.MaxScale, Step = 0.5)]
     public double RangeScale { get; set; } = HighlightRange.MinScale;
 

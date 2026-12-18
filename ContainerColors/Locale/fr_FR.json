@@ -1,0 +1,10 @@
+{
+  "Outline containers": "Contourer les conteneurs",
+  "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.": "Maintenez Alt pour contourer les conteneurs proches : les vôtres en vert, ceux qu’on peut prendre librement en bleu, le vol en rouge.",
+  "Outline machines": "Contourer les machines",
+  "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "Maintenez Alt pour contourer en doré vos machines et meubles avec un travail (établis de fabrication et de recherche, cultures, puits, machines qu’on fait tourner) et les mannequins d’entraînement.",
+  "Outline rentable beds": "Contourer les lits à louer",
+  "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Maintenez Alt pour contourer en jaune les lits des auberges et des bars où l’on peut payer pour dormir.",
+  "Highlight range": "Portée de mise en évidence",
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Multiplie la distance au centre de la vue jusqu’à laquelle Alt contoure les objets, jusqu’à cinq fois la portée de mise en évidence du jeu. Une grande portée peut faire baisser les images par seconde dans les villes bondées."
+}
