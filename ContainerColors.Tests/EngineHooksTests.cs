@@ -31,8 +31,30 @@ public sealed class EngineHooksTests
 
         Assert.Null(hooks.Outline);
         Assert.Null(hooks.TheftContainers);
+        Assert.Null(hooks.ViewerFaction);
         Assert.Null(hooks.RentableBeds);
         Assert.Null(hooks.BedPiece);
+    }
+
+    /// <summary>
+    /// An engine with the snapshot's seat view (Meitou 0.28.0) has the viewer's faction found, read from the view; skipped on one without it.
+    /// </summary>
+    [Fact]
+    public void The_viewer_faction_is_read_from_the_seat_view()
+    {
+        var viewer = typeof(WorldSnapshot).GetProperty("Viewer");
+        Assert.SkipWhen(viewer is null, "this engine has no WorldSnapshot.Viewer (Meitou 0.28.0)");
+        var view = Activator.CreateInstance(viewer.PropertyType)!;
+        viewer.PropertyType.GetProperty("Faction")!.SetValue(view, 4);
+        var snapshot = new WorldSnapshot(0, []);
+        viewer.SetValue(snapshot, view);
+
+        var hooks = EngineHooks.Find();
+
+        Assert.NotNull(hooks.ViewerFaction);
+        Assert.Equal(4, hooks.ViewerFaction!(snapshot));
+        Assert.Equal(4, Highlights.PlayerFaction(snapshot, hooks.ViewerFaction));
+        Assert.Equal(-1, hooks.ViewerFaction(new WorldSnapshot(0, [])));
     }
 
     /// <summary>

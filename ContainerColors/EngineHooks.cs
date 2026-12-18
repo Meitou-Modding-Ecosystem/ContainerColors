@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using System.Numerics;
 using System.Reflection;
 using Meitou.Modding;
@@ -9,8 +10,10 @@ namespace ContainerColors;
 /// <summary>
 /// The engine calls the mod needs that not every Meitou build has (docs/container-colors.md "Engine hooks"), found by reflection so the mod loads
 /// on any game from its floor: <c>ModFrame.Outline(string, Vector4)</c> to outline an object, <c>WorldSnapshot.TheftContainers</c> to tell a
-/// theft container from a free one, and <c>WorldSnapshot.RentableBeds</c> with <c>BedSpot.Piece</c> to outline the beds the player would rent. Without the first the mod outlines
-/// nothing; without the second every other faction's container counts as theft; without the last no bed is outlined.
+/// theft container from a free one, <c>WorldSnapshot.Viewer.Faction</c> to name the viewer's own faction, and <c>WorldSnapshot.RentableBeds</c>
+/// with <c>BedSpot.Piece</c> to outline the beds the player would rent. Without the first the mod outlines nothing; without the second every other
+/// faction's container counts as theft; without the third the first player character's faction counts as yours; without the last no bed is
+/// outlined.
 /// </summary>
 public sealed class EngineHooks
 {
@@ -23,6 +26,11 @@ public sealed class EngineHooks
     /// The containers a take by the player's faction would steal from; null without the hook.
     /// </summary>
     public Func<WorldSnapshot, IReadOnlySet<string>>? TheftContainers { get; }
+
+    /// <summary>
+    /// The viewer's own faction index (-1 before a game starts); null without the hook.
+    /// </summary>
+    public Func<WorldSnapshot, int>? ViewerFaction { get; }
 
     /// <summary>
     /// The beds the player's faction would pay rent for, by bed id, with the rent; null without the hook.
@@ -41,6 +49,7 @@ public sealed class EngineHooks
     {
         Outline = OutlineOf(frame);
         TheftContainers = TheftContainersOf(snapshot);
+        ViewerFaction = ViewerFactionOf(snapshot);
         var rentable = Getter<WorldSnapshot, IReadOnlyDictionary<string, int>>(snapshot, "RentableBeds");
         var piece = Getter<BedSpot, string>(bed, "Piece");
         if (rentable is null || piece is null) return;
@@ -77,6 +86,29 @@ public sealed class EngineHooks
         if (getter.DeclaringType != typeof(WorldSnapshot)) return null;
 
         return getter.CreateDelegate<Func<WorldSnapshot, IReadOnlySet<string>>>();
+    }
+
+    /// <summary>
+    /// <c>snapshot.Viewer.Faction</c> (Meitou 0.28.0) of <paramref name="snapshot"/> as a delegate, -1 with no viewer; null when it has none or
+    /// the type is not <see cref="WorldSnapshot"/>. The seat view's type is named only through reflection, so the mod loads on older games.
+    /// </summary>
+    static Func<WorldSnapshot, int>? ViewerFactionOf(Type snapshot)
+    {
+        var flags = BindingFlags.Public | BindingFlags.Instance;
+        var viewer = snapshot.GetProperty("Viewer", flags);
+        if (viewer?.GetMethod is not { } getViewer || getViewer.DeclaringType != typeof(WorldSnapshot)) return null;
+        var faction = viewer.PropertyType.GetProperty("Faction", flags);
+        if (faction?.GetMethod is null || faction.PropertyType != typeof(int)) return null;
+
+        var s = Expression.Parameter(typeof(WorldSnapshot), "snapshot");
+        var view = Expression.Variable(viewer.PropertyType, "view");
+        var body = Expression.Block(
+            [view],
+            Expression.Assign(view, Expression.Property(s, viewer)),
+            Expression.Condition(Expression.Equal(view, Expression.Constant(null, viewer.PropertyType)),
+                Expression.Constant(-1),
+                Expression.Property(view, faction)));
+        return Expression.Lambda<Func<WorldSnapshot, int>>(body, s).Compile();
     }
 
     /// <summary>
