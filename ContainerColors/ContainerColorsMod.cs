@@ -16,20 +16,17 @@ public sealed class ContainerColorsMod : IMod
     public const string Id = "container.colors";
 
     /// <summary>
-    /// Registers the settings, the characters' Highlight range filter when the game has that hook, and the frame callback when the game has the
-    /// outline hook (else the mod outlines no objects and says so once).
+    /// Registers the settings and, when the game has the outline hook, the frame callback (else the mod outlines no objects and says so once).
     /// </summary>
     public void Initialize(ModContext context)
     {
         ModText.Register(context);
         var settings = new ContainerColorsSettings();
         var hooks = EngineHooks.Find();
-        settings.CharacterHook = hooks.AddHighlightReachFilter is not null;
         settings.RentableBedHook = hooks.RentableBeds is not null;
         WhatsNewWindow.Add(context, context.AddSettings(settings));
 
         var range = new HighlightRange(settings);
-        hooks.AddHighlightReachFilter?.Invoke(context, range.Characters);
         if (hooks.Outline is null)
         {
             context.Log("this game has no ModFrame.Outline: containers are not outlined");

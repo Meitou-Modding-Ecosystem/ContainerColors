@@ -27,11 +27,10 @@ public sealed class EngineHooksTests
     [Fact]
     public void A_game_without_the_hooks_gives_none()
     {
-        var hooks = new EngineHooks(typeof(object), typeof(object), typeof(object), typeof(object));
+        var hooks = new EngineHooks(typeof(object), typeof(object), typeof(object));
 
         Assert.Null(hooks.Outline);
         Assert.Null(hooks.TheftContainers);
-        Assert.Null(hooks.AddHighlightReachFilter);
         Assert.Null(hooks.RentableBeds);
         Assert.Null(hooks.BedPiece);
     }
@@ -52,18 +51,6 @@ public sealed class EngineHooksTests
 
         Assert.NotNull(hooks.RentableBeds);
         Assert.Equal(own, hooks.BedPiece!(bed));
-    }
-
-    /// <summary>
-    /// An engine with the Highlight range filter (MeitouClientSandbox PR 254) has it found; skipped on one without it.
-    /// </summary>
-    [Fact]
-    public void The_highlight_range_filter_is_found_where_the_engine_has_it()
-    {
-        bool has = typeof(ModContext).GetMethod("AddHighlightReachFilter", [typeof(Func<float, float>)]) is not null;
-        Assert.SkipWhen(!has, "this engine has no ModContext.AddHighlightReachFilter yet (MeitouClientSandbox PR 254, not upstream)");
-
-        Assert.NotNull(EngineHooks.Find().AddHighlightReachFilter);
     }
 
     /// <summary>
