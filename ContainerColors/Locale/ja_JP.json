@@ -5,8 +5,6 @@
   "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "Altを押している間、作業のある自分の機械や家具（製作台、研究台、畑、井戸、誰かが動かす機械）と訓練用ダミーを金色で縁取る。",
   "Outline rentable beds": "借りられるベッドの輪郭表示",
   "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Altを押している間、宿屋や酒場でお金を払って眠れるベッドを黄色で縁取る。",
-  "Outline characters": "キャラクターの輪郭表示",
-  "Hold Alt to outline nearby characters, as the game does. Off outlines only the one under the pointer.": "Altを押している間、ゲーム本来と同じく近くのキャラクターを縁取る。オフにするとポインターの下の者だけを縁取る。",
   "Highlight range": "ハイライト範囲",
   "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Altで縁取る範囲を画面中央からの距離で何倍にするか。ゲームのハイライト範囲の最大5倍。広くすると混雑した町でフレームレートが下がることがある。"
 }

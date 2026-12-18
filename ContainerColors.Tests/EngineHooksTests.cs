@@ -27,13 +27,34 @@ public sealed class EngineHooksTests
     [Fact]
     public void A_game_without_the_hooks_gives_none()
     {
-        var hooks = new EngineHooks(typeof(object), typeof(object), typeof(object), typeof(object));
+        var hooks = new EngineHooks(typeof(object), typeof(object), typeof(object));
 
         Assert.Null(hooks.Outline);
         Assert.Null(hooks.TheftContainers);
-        Assert.Null(hooks.AddHighlightReachFilter);
+        Assert.Null(hooks.ViewerFaction);
         Assert.Null(hooks.RentableBeds);
         Assert.Null(hooks.BedPiece);
+    }
+
+    /// <summary>
+    /// An engine with the snapshot's seat view (Meitou 0.28.0) has the viewer's faction found, read from the view; skipped on one without it.
+    /// </summary>
+    [Fact]
+    public void The_viewer_faction_is_read_from_the_seat_view()
+    {
+        var viewer = typeof(WorldSnapshot).GetProperty("Viewer");
+        Assert.SkipWhen(viewer is null, "this engine has no WorldSnapshot.Viewer (Meitou 0.28.0)");
+        var view = Activator.CreateInstance(viewer.PropertyType)!;
+        viewer.PropertyType.GetProperty("Faction")!.SetValue(view, 4);
+        var snapshot = new WorldSnapshot(0, []);
+        viewer.SetValue(snapshot, view);
+
+        var hooks = EngineHooks.Find();
+
+        Assert.NotNull(hooks.ViewerFaction);
+        Assert.Equal(4, hooks.ViewerFaction!(snapshot));
+        Assert.Equal(4, Highlights.PlayerFaction(snapshot, hooks.ViewerFaction));
+        Assert.Equal(-1, hooks.ViewerFaction(new WorldSnapshot(0, [])));
     }
 
     /// <summary>
@@ -52,18 +73,6 @@ public sealed class EngineHooksTests
 
         Assert.NotNull(hooks.RentableBeds);
         Assert.Equal(own, hooks.BedPiece!(bed));
-    }
-
-    /// <summary>
-    /// An engine with the Highlight range filter (MeitouClientSandbox PR 254) has it found; skipped on one without it.
-    /// </summary>
-    [Fact]
-    public void The_highlight_range_filter_is_found_where_the_engine_has_it()
-    {
-        bool has = typeof(ModContext).GetMethod("AddHighlightReachFilter", [typeof(Func<float, float>)]) is not null;
-        Assert.SkipWhen(!has, "this engine has no ModContext.AddHighlightReachFilter yet (MeitouClientSandbox PR 254, not upstream)");
-
-        Assert.NotNull(EngineHooks.Find().AddHighlightReachFilter);
     }
 
     /// <summary>

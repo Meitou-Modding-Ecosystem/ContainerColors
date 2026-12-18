@@ -22,6 +22,20 @@ public sealed class HighlightsTests
     const int Traders = 3;
 
     /// <summary>
+    /// The viewer's own faction wins over the characters on screen (in a clans game another clan's are player characters too); with none known
+    /// (-1, or no hook) the first player character's faction is used, -1 without one.
+    /// </summary>
+    [Fact]
+    public void The_viewers_faction_names_the_player()
+    {
+        var snapshot = new WorldSnapshot(0, []);
+
+        Assert.Equal(Traders, Highlights.PlayerFaction(snapshot, _ => Traders));
+        Assert.Equal(-1, Highlights.PlayerFaction(snapshot, _ => -1));
+        Assert.Equal(-1, Highlights.PlayerFaction(snapshot));
+    }
+
+    /// <summary>
     /// The player's own container is green; another faction's the engine names as theft red, one it does not (an ally's that sets no crime, a
     /// ruin's) blue, and nobody's blue. Without the engine's list every other faction's container counts as theft.
     /// </summary>

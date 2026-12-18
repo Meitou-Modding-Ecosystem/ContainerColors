@@ -45,10 +45,14 @@ public static class Highlights
 {
 
     /// <summary>
-    /// The player's faction: that of the first player character on screen; -1 with none.
+    /// The viewer's own faction: the snapshot's <c>Viewer.Faction</c> through <paramref name="viewer"/> (Meitou 0.28.0; in a clans game every
+    /// clan's characters are player characters, so only this names yours), else that of the first player character on screen; -1 with none.
     /// </summary>
-    public static int PlayerFaction(WorldSnapshot snapshot)
+    public static int PlayerFaction(WorldSnapshot snapshot, Func<WorldSnapshot, int>? viewer = null)
     {
+        int own = viewer?.Invoke(snapshot) ?? -1;
+        if (own >= 0) return own;
+
         foreach (var c in snapshot.Characters)
         {
             if (c.IsPlayer) return c.Faction;
