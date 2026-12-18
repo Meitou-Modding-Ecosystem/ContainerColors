@@ -47,6 +47,8 @@ Found by reflection (`ContainerColors/EngineHooks.cs`), so the mod loads on any 
 - `ModFrame.Outline(string, Vector4)` outlines an object for one frame (MeitouClient docs/modding.md "Object outlines"). Without it the mod
   logs once and outlines nothing.
 - `WorldSnapshot.TheftContainers` names the theft containers. Without it every other faction's container shows red.
+- `WorldSnapshot.Viewer.Faction` (Meitou 0.28.0) names your own faction, which matters in a clans game, where every clan's characters are
+  player characters. Without it the faction of the first player character on screen counts as yours.
 - `WorldSnapshot.RentableBeds` names the beds the player's faction would rent, and `BedSpot.Piece` the object each bed is drawn as (MeitouClient
   docs/modding.md "Object outlines"; MeitouClientSandbox PR 258, not yet upstream). Without both no bed is outlined and the switch is hidden.
 
