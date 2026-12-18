@@ -5,8 +5,6 @@
   "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "Удерживайте Alt, чтобы обвести золотым ваши станки и мебель с работой (верстаки, исследовательские столы, фермы, колодцы, станки, у которых кто-то работает) и тренировочные манекены.",
   "Outline rentable beds": "Обводить кровати внаем",
   "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Удерживайте Alt, чтобы обвести желтым кровати в трактирах и барах, где можно заплатить за ночлег.",
-  "Outline characters": "Обводить персонажей",
-  "Hold Alt to outline nearby characters, as the game does. Off outlines only the one under the pointer.": "Удерживайте Alt, чтобы обвести ближайших персонажей, как делает игра. Если выключено, обводится только тот, кто под курсором.",
   "Highlight range": "Дальность подсветки",
   "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Во сколько раз увеличить расстояние от центра экрана, на котором Alt обводит предметы, до пяти раз больше игровой дальности подсветки. Большая дальность может снизить частоту кадров в людных городах."
 }

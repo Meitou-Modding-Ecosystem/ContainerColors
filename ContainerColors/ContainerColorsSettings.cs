@@ -30,24 +30,11 @@ public sealed class ContainerColorsSettings
     public bool RentableBeds { get; set; } = true;
 
     /// <summary>
-    /// Whether holding the Highlight key outlines characters, as the game does; off leaves only the one under the pointer. Shown only on a game
-    /// that lets mods change the character outlines (<see cref="CharacterHook"/>).
-    /// </summary>
-    [Setting("Outline characters", Hint = "Hold Alt to outline nearby characters, as the game does. Off outlines only the one under the pointer.",
-        VisibleWhen = nameof(CharacterHook))]
-    public bool Characters { get; set; } = true;
-
-    /// <summary>
-    /// How many times the game's Highlight range the Highlight key reaches, 1 to 5.
+    /// How many times the game's default Highlight range the Highlight key reaches for the mod's outlines, 1 to 5.
     /// </summary>
     [Setting("Highlight range", Hint = "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.",
         Min = HighlightRange.MinScale, Max = HighlightRange.MaxScale, Step = 0.5)]
     public double RangeScale { get; set; } = HighlightRange.MinScale;
-
-    /// <summary>
-    /// Whether the game lets mods change the Highlight key's character outlines (ModContext.AddHighlightReachFilter); set by the mod, never shown.
-    /// </summary>
-    public bool CharacterHook { get; set; }
 
     /// <summary>
     /// Whether the game names the beds the player would rent and the object each bed is drawn as (WorldSnapshot.RentableBeds, BedSpot.Piece); set

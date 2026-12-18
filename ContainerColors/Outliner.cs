@@ -62,7 +62,7 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
 
         var snapshot = frame.Snapshot;
         var theft = hooks.TheftContainers?.Invoke(snapshot);
-        int faction = Highlights.PlayerFaction(snapshot);
+        int faction = Highlights.PlayerFaction(snapshot, hooks.ViewerFaction);
         var rentable = beds ? new RentableBeds(hooks.RentableBeds!(snapshot), hooks.BedPiece!) : null;
         var found = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, range.Objects, settings.Shown, settings.Furniture, rentable);
         int accepted = 0;
