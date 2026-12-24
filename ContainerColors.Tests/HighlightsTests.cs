@@ -97,6 +97,27 @@ public sealed class HighlightsTests
     }
 
     /// <summary>
+    /// Another faction's player-built storage and machines (another clan's in a shared game) are neither the viewer's storage in green
+    /// nor its furniture in gold; the viewer's own are.
+    /// </summary>
+    [Fact]
+    public void Another_factions_storage_and_machines_are_not_outlined_as_the_viewers()
+    {
+        var snapshot = new WorldSnapshot(0, [])
+        {
+            Buildings = [Site("their store", new Vector3(0, 0, -20), owner: Traders), Site("their bench", new Vector3(30, 0, 0), owner: Traders),
+                Site("my store", new Vector3(0, 0, 20)), Site("my bench", new Vector3(-30, 0, 0))],
+            Machines = [Machine("their store") with { IsStorage = true }, Machine("their bench"),
+                Machine("my store") with { IsStorage = true }, Machine("my bench")],
+        };
+
+        var found = Highlights.Near(snapshot, Player, null, Vector3.Zero, 1000, containers: true, furniture: true);
+
+        Assert.Equal([("my store", HighlightKind.Own), ("my bench", HighlightKind.Furniture)], found);
+        Assert.Empty(Highlights.Near(snapshot, -1, null, Vector3.Zero, 1000, containers: true, furniture: true));
+    }
+
+    /// <summary>
     /// Only the beds the engine names as rentable are outlined, in yellow, by the object each is drawn as, within range and each once; a bed whose
     /// object is not known is left out, and nothing is outlined without the engine's list.
     /// </summary>
@@ -138,10 +159,10 @@ public sealed class HighlightsTests
     static ContainerSpot Box(string id, int owner, Vector3 at = default) => new(id, "box-r", at, owner);
 
     /// <summary>
-    /// A player site of id <paramref name="id"/> at <paramref name="at"/>.
+    /// A site of id <paramref name="id"/> at <paramref name="at"/>, the player's unless <paramref name="owner"/> says otherwise.
     /// </summary>
-    static BuildingSnapshot Site(string id, Vector3 at, bool complete = true, bool level = false) =>
-        new(id, "rec", at, Quaternion.Identity, 0, null, Player, 1, 1, [], complete, false)
+    static BuildingSnapshot Site(string id, Vector3 at, bool complete = true, bool level = false, int owner = Player) =>
+        new(id, "rec", at, Quaternion.Identity, 0, null, owner, 1, 1, [], complete, false)
         {
             LevelPlacement = level ? new Meitou.Data.World.BuildingPlacement(new(1, 1), "i", "rec", at, Quaternion.Identity, null, null) : null,
         };
