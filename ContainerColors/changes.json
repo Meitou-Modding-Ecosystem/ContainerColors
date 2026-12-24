@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.5.3",
+    "lines": [
+      "In a clans game, Alt no longer outlines another clan's storage in green as if it were yours, nor its machines in gold."
+    ]
+  },
+  {
     "version": "0.5.2",
     "lines": [
       "In a clans game, Alt colours containers by your own clan, so another clan's no longer show as yours."
