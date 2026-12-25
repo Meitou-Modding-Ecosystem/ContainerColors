@@ -20,9 +20,10 @@ steal roll and a blue one never does.
 
 - With **Outline containers** on: every container within range of the camera's focus, once. A storage box that is also a machine counts as a
   container. Your complete storage buildings (boxes, chests, shelves) in green: their items are the machine's storage, so the game lists them
-  as machines, not containers.
+  as machines, not containers. Another faction's storage buildings (another clan's) are not outlined.
 - With **Outline machines** on: each of your complete player-built buildings with a job to assign (a machine someone works, a crafting or
-  research bench, a farm, a well), and each training dummy. Lamps, generators, batteries and beds have no job and aren't outlined.
+  research bench, a farm, a well), and each training dummy. Lamps, generators, batteries and beds have no job and aren't outlined;
+  nor are another faction's buildings.
 - With **Outline rentable beds** on: each bed the game would charge you rent for (MeitouClient `BedSystem.Cost` above 0), outlined as the bed
   itself, not its house.
 - Characters keep the game's own Alt outlines and range.
