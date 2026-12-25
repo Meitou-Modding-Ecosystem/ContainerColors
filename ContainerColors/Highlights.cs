@@ -1,5 +1,6 @@
 using System.Numerics;
 using Meitou.Simulation;
+using Meitou.Simulation.Construction;
 using Meitou.Simulation.Locks;
 
 namespace ContainerColors;
@@ -77,7 +78,7 @@ public static class Highlights
         if (containers) AddContainers(snapshot, playerFaction, theft, centre, reach, seen, found);
         else seen.UnionWith(snapshot.Containers.Select(c => c.Id));   // a storage box that is also a machine stays a container, unlit
         if (beds is not null) AddRentableBeds(snapshot, beds, centre, reach, seen, found);
-        if (furniture) AddFurniture(snapshot, centre, reach, seen, found);
+        if (furniture) AddFurniture(snapshot, playerFaction, centre, reach, seen, found);
         return found;
     }
 
@@ -92,7 +93,7 @@ public static class Highlights
             if (Vector3.DistanceSquared(c.Position, centre) <= reach && seen.Add(c.Id)) found.Add((c.Id, Classify(c, playerFaction, theft)));
         }
 
-        AddOwnStorage(snapshot, centre, reach, seen, found);
+        AddOwnStorage(snapshot, playerFaction, centre, reach, seen, found);
     }
 
     /// <summary>
@@ -126,9 +127,10 @@ public static class Highlights
 
     /// <summary>
     /// The player's storage buildings within reach (a storage box, a chest, a shelf): their items are the machine's storage, not a container
-    /// fixture's, so WorldSnapshot.Containers leaves them out.
+    /// fixture's, so WorldSnapshot.Containers leaves them out. Another faction's (another clan's) are not the player's.
     /// </summary>
-    static void AddOwnStorage(WorldSnapshot snapshot, Vector3 centre, float reach, HashSet<string> seen, List<(string Key, HighlightKind Kind)> found)
+    static void AddOwnStorage(WorldSnapshot snapshot, int playerFaction, Vector3 centre, float reach, HashSet<string> seen,
+        List<(string Key, HighlightKind Kind)> found)
     {
         var storage = new HashSet<string>(StringComparer.Ordinal);
         foreach (var m in snapshot.Machines)
@@ -138,22 +140,23 @@ public static class Highlights
 
         foreach (var b in snapshot.Buildings)
         {
-            bool near = b.Complete && storage.Contains(b.Id) && Vector3.DistanceSquared(b.Position, centre) <= reach;
+            bool near = b.Complete && Owned(b, playerFaction) && storage.Contains(b.Id) && Vector3.DistanceSquared(b.Position, centre) <= reach;
             if (near && seen.Add(b.Id)) found.Add((b.Id, HighlightKind.Own));
         }
     }
 
     /// <summary>
     /// The furniture within reach: the player's complete buildings with a job to assign (<see cref="JobSites"/>), and the training dummies
-    /// (training is a job). Lamps, generators, batteries and beds have none, so they are left out.
+    /// (training is a job). Lamps, generators, batteries and beds have none, so they are left out, and so are another faction's buildings.
     /// </summary>
-    static void AddFurniture(WorldSnapshot snapshot, Vector3 centre, float reach, HashSet<string> seen, List<(string Key, HighlightKind Kind)> found)
+    static void AddFurniture(WorldSnapshot snapshot, int playerFaction, Vector3 centre, float reach, HashSet<string> seen,
+        List<(string Key, HighlightKind Kind)> found)
     {
         var jobs = JobSites(snapshot);
         foreach (var b in snapshot.Buildings)
         {
             // Player-built only: a repaired level building (a house) is no furniture.
-            bool own = b.Complete && b.LevelPlacement is null && jobs.Contains(b.Id);
+            bool own = b.Complete && b.LevelPlacement is null && Owned(b, playerFaction) && jobs.Contains(b.Id);
             if (own && Vector3.DistanceSquared(b.Position, centre) <= reach && seen.Add(b.Id)) found.Add((b.Id, HighlightKind.Furniture));
         }
 
@@ -162,6 +165,11 @@ public static class Highlights
             if (Vector3.DistanceSquared(d.Position, centre) <= reach && seen.Add(d.Id)) found.Add((d.Id, HighlightKind.Furniture));
         }
     }
+
+    /// <summary>
+    /// Whether <paramref name="b"/> belongs to the player's faction (none when it is not known).
+    /// </summary>
+    static bool Owned(BuildingSnapshot b, int playerFaction) => playerFaction >= 0 && b.Owner == playerFaction;
 
     /// <summary>
     /// The player's sites with a job to assign: each machine some character works (a crafting or research bench, a farm, a well, a manual
