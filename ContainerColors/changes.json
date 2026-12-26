@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.5.4",
+    "lines": [
+      "Container Colors now speaks Ukrainian, the language Meitou adds to Kenshi's nine."
+    ]
+  },
+  {
     "version": "0.5.3",
     "lines": [
       "In a clans game, Alt no longer outlines another clan's storage in green as if it were yours, nor its machines in gold."
