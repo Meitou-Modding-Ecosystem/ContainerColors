@@ -6,5 +6,7 @@
   "Outline rentable beds": "Resaltar camas de alquiler",
   "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Mantén Alt para resaltar en amarillo las camas de posadas y bares en las que puedes pagar por dormir.",
   "Highlight range": "Alcance del resaltado",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Multiplica la distancia desde el centro de la vista a la que Alt resalta las cosas, hasta cinco veces el alcance de resaltado del juego. Un alcance largo puede bajar los fotogramas en ciudades concurridas."
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Multiplica la distancia desde el centro de la vista a la que Alt resalta las cosas, hasta cinco veces el alcance de resaltado del juego. Un alcance largo puede bajar los fotogramas en ciudades concurridas.",
+  "Alt toggles outlines": "Alt activa y desactiva los contornos",
+  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "Pulsa Alt una vez para mostrar los contornos de contenedores, camas y máquinas y otra vez para ocultarlos, en lugar de mantenerla pulsada. Los personajes solo se contornean mientras mantienes Alt."
 }

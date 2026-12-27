@@ -4,7 +4,7 @@ using Meitou.Modding;
 namespace ContainerColors;
 
 /// <summary>
-/// The frame callback: while the Highlight key is held, outlines each container and piece of furniture <see cref="Highlights"/> finds near the
+/// The frame callback: while the Highlight key is held (or, in toggle mode, switched on by it), outlines each container and piece of furniture <see cref="Highlights"/> finds near the
 /// camera's focus in its kind's colour (docs/container-colors.md "Colours").
 /// </summary>
 public sealed class Outliner(ContainerColorsSettings settings, HighlightRange range, EngineHooks hooks, Action<string>? log = null)
@@ -15,9 +15,9 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     const int LoggedPresses = 20;
 
     /// <summary>
-    /// Whether the Highlight key was held last frame.
+    /// Whether the outlines show, from the Highlight key and the toggle setting.
     /// </summary>
-    bool _held;
+    readonly HighlightSwitch _switch = new();
 
     /// <summary>
     /// The presses logged so far.
@@ -50,13 +50,13 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     public static readonly Vector4 RentableBedColour = new(1f, 1f, 0.2f, 1);
 
     /// <summary>
-    /// Once a frame: the outlines, while the Highlight key is held and containers, beds or machines are on.
+    /// Once a frame: the outlines, while the Highlight key shows them and containers, beds or machines are on.
     /// </summary>
     public void Frame(ModFrame frame)
     {
-        bool pressed = frame.Highlight && !_held;
-        _held = frame.Highlight;
-        if (!frame.Highlight || hooks.Outline is not { } outline) return;
+        bool shown = _switch.Update(frame.Highlight, settings.AltToggles);
+        bool pressed = _switch.Pressed;
+        if (!shown || hooks.Outline is not { } outline) return;
         bool beds = settings.RentableBeds && hooks.RentableBeds is not null;
         if (!settings.Shown && !settings.Furniture && !beds) return;
 
