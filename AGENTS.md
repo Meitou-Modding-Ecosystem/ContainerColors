@@ -77,4 +77,5 @@ A `needs-release` label means the merged change only reaches players after promo
   newest upstream tag (`engine-update.yml`).
 - It needs `ModFrame.Outline`, `WorldSnapshot.TheftContainers` and `WorldSnapshot.Viewer` (upstream, Viewer from 0.28.0; the floor stays
   0.27.0), and outlines rentable beds through `WorldSnapshot.RentableBeds`
-  and `BedSpot.Piece` (MeitouClientSandbox PR 258, not yet upstream). All are found by reflection in `ContainerColors/EngineHooks.cs`.
+  and `BedSpot.Piece` (MeitouClientSandbox PR 258, not yet upstream), and follows the game's Highlight toggles setting through
+  `ModFrame.Highlighting` (PR 341, not yet upstream). All are found by reflection in `ContainerColors/EngineHooks.cs`.
