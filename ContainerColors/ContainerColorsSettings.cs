@@ -9,23 +9,35 @@ namespace ContainerColors;
 public sealed class ContainerColorsSettings
 {
     /// <summary>
-    /// Whether holding the Highlight key outlines containers, your storage buildings among them.
+    /// Whether the Highlight key outlines your own containers and storage buildings, in green.
     /// </summary>
-    [Setting("Outline containers", Hint = "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.")]
+    [Setting("Outline your containers", Hint = "Alt outlines your own containers and storage buildings in green.")]
     public bool Shown { get; set; } = true;
+
+    /// <summary>
+    /// Whether the Highlight key outlines the containers you can take from without stealing, in blue.
+    /// </summary>
+    [Setting("Outline free containers", Hint = "Alt outlines the containers you can take from without stealing (nobody's, a ruin's, a camp's) in blue.")]
+    public bool FreeContainers { get; set; } = true;
+
+    /// <summary>
+    /// Whether the Highlight key outlines the containers a take from would be a theft, in red.
+    /// </summary>
+    [Setting("Outline containers to steal from", Hint = "Alt outlines the containers where taking anything is a theft in red.")]
+    public bool TheftContainers { get; set; } = true;
 
     /// <summary>
     /// Whether your machines and furniture with jobs (crafting and research benches, farms, wells, worked machines) and the training dummies are
     /// outlined in gold.
     /// </summary>
-    [Setting("Outline machines", Hint = "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.")]
+    [Setting("Outline machines", Hint = "Alt outlines your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies in gold.")]
     public bool Furniture { get; set; } = true;
 
     /// <summary>
     /// Whether the beds you would pay rent to sleep in (an inn's or a bar's) are outlined in yellow. Shown only on a game that names them
     /// (<see cref="RentableBedHook"/>).
     /// </summary>
-    [Setting("Outline rentable beds", Hint = "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.",
+    [Setting("Outline rentable beds", Hint = "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow.",
         VisibleWhen = nameof(RentableBedHook))]
     public bool RentableBeds { get; set; } = true;
 
@@ -35,6 +47,30 @@ public sealed class ContainerColorsSettings
     [Setting("Highlight range", Hint = "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.",
         Min = HighlightRange.MinScale, Max = HighlightRange.MaxScale, Step = 0.5)]
     public double RangeScale { get; set; } = HighlightRange.MinScale;
+
+    /// <summary>
+    /// Whether a press of the Highlight key switches the mod's outlines on and the next switches them off, instead of showing them while it is
+    /// held. The game's own character outlines still follow the held key.
+    /// </summary>
+    [Setting("Alt toggles outlines", Hint = "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.")]
+    public bool AltToggles { get; set; }
+
+    /// <summary>
+    /// Whether any kind of container is outlined.
+    /// </summary>
+    public bool AnyContainers => Shown || FreeContainers || TheftContainers;
+
+    /// <summary>
+    /// Whether outlines of <paramref name="kind"/> are switched on (whether the game can name rentable beds is the hooks' to say).
+    /// </summary>
+    public bool Shows(HighlightKind kind) => kind switch
+    {
+        HighlightKind.Own => Shown,
+        HighlightKind.Free => FreeContainers,
+        HighlightKind.Theft => TheftContainers,
+        HighlightKind.RentableBed => RentableBeds,
+        _ => Furniture,
+    };
 
     /// <summary>
     /// Whether the game names the beds the player would rent and the object each bed is drawn as (WorldSnapshot.RentableBeds, BedSpot.Piece); set
