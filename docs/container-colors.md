@@ -39,6 +39,7 @@ player's Highlight range setting (Advanced).
 | Outline containers | on | Alt outlines containers and your storage buildings |
 | Outline machines | on | Alt outlines your machines and furniture with jobs in gold |
 | Outline rentable beds | on | Alt outlines the beds you can rent in yellow (shown only on a game that names them) |
+| Alt toggles outlines | off | one Alt press shows the mod's outlines and the next hides them; the game's character outlines still need Alt held |
 | Highlight range | 1 | how many times the game's default Highlight range (1000) Alt reaches for the mod's outlines, 1 to 5 in steps of 0.5 |
 
 ## Engine hooks

@@ -6,5 +6,7 @@
   "Outline rentable beds": "대여 가능한 침대 윤곽선",
   "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Alt를 누르고 있으면 여관과 술집에서 돈을 내고 잘 수 있는 침대에 노란 윤곽선을 그린다.",
   "Highlight range": "강조 범위",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Alt로 윤곽선을 그리는 범위를 화면 중앙 기준으로 몇 배로 늘릴지 정한다. 게임 강조 범위의 최대 5배. 범위가 넓으면 붐비는 마을에서 프레임이 떨어질 수 있다."
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Alt로 윤곽선을 그리는 범위를 화면 중앙 기준으로 몇 배로 늘릴지 정한다. 게임 강조 범위의 최대 5배. 범위가 넓으면 붐비는 마을에서 프레임이 떨어질 수 있다.",
+  "Alt toggles outlines": "Alt로 윤곽선 켜고 끄기",
+  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "Alt를 누르고 있는 대신 한 번 누르면 컨테이너, 침대, 기계의 윤곽선이 나타나고 다시 누르면 사라집니다. 캐릭터는 여전히 Alt를 누르고 있는 동안에만 윤곽선이 표시됩니다."
 }

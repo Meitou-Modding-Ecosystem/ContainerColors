@@ -6,5 +6,7 @@
   "Outline rentable beds": "可租床位描边",
   "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "按住 Alt 以黄色为旅店和酒吧里可付费睡觉的床描边。",
   "Highlight range": "高亮范围",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "将 Alt 描边距画面中心的范围放大若干倍，最多为游戏高亮范围的五倍。范围过大可能会在拥挤的城镇中降低帧率。"
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "将 Alt 描边距画面中心的范围放大若干倍，最多为游戏高亮范围的五倍。范围过大可能会在拥挤的城镇中降低帧率。",
+  "Alt toggles outlines": "Alt 切换轮廓",
+  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "按一次 Alt 显示容器、床和机器的轮廓，再按一次隐藏，无需一直按住。角色轮廓仍然只在按住 Alt 时显示。"
 }

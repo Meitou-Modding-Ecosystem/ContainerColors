@@ -37,6 +37,13 @@ public sealed class ContainerColorsSettings
     public double RangeScale { get; set; } = HighlightRange.MinScale;
 
     /// <summary>
+    /// Whether a press of the Highlight key switches the mod's outlines on and the next switches them off, instead of showing them while it is
+    /// held. The game's own character outlines still follow the held key.
+    /// </summary>
+    [Setting("Alt toggles outlines", Hint = "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.")]
+    public bool AltToggles { get; set; }
+
+    /// <summary>
     /// Whether the game names the beds the player would rent and the object each bed is drawn as (WorldSnapshot.RentableBeds, BedSpot.Piece); set
     /// by the mod, never shown.
     /// </summary>

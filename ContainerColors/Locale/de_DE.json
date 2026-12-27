@@ -6,5 +6,7 @@
   "Outline rentable beds": "Mietbare Betten umranden",
   "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Halte Alt gedrückt, um Betten in Gasthäusern und Bars, in denen du gegen Bezahlung schlafen kannst, gelb zu umranden.",
   "Highlight range": "Hervorhebungsreichweite",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Vervielfacht, wie weit von der Bildmitte Alt Dinge umrandet, bis zum Fünffachen der Hervorhebungsreichweite des Spiels. Eine große Reichweite kann in vollen Städten die Bildrate senken."
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Vervielfacht, wie weit von der Bildmitte Alt Dinge umrandet, bis zum Fünffachen der Hervorhebungsreichweite des Spiels. Eine große Reichweite kann in vollen Städten die Bildrate senken.",
+  "Alt toggles outlines": "Alt schaltet Umrandungen um",
+  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "Drücke Alt einmal, um die Umrandungen von Behältern, Betten und Maschinen zu zeigen, und noch einmal, um sie auszublenden, statt die Taste zu halten. Figuren werden weiterhin nur umrandet, solange Alt gehalten wird."
 }
