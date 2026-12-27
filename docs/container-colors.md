@@ -18,9 +18,10 @@ steal roll and a blue one never does.
 
 ## What is outlined
 
-- With **Outline containers** on: every container within range of the camera's focus, once. A storage box that is also a machine counts as a
-  container. Your complete storage buildings (boxes, chests, shelves) in green: their items are the machine's storage, so the game lists them
-  as machines, not containers. Another faction's storage buildings (another clan's) are not outlined.
+- Containers: every container within range of the camera's focus, once, each colour by its own switch (**Outline your containers**,
+  **Outline free containers**, **Outline containers to steal from**). A storage box that is also a machine counts as a container, and stays
+  unlit when its colour is off. Your complete storage buildings (boxes, chests, shelves) in green: their items are the machine's storage, so the
+  game lists them as machines, not containers. Another faction's storage buildings (another clan's) are not outlined.
 - With **Outline machines** on: each of your complete player-built buildings with a job to assign (a machine someone works, a crafting or
   research bench, a farm, a well), and each training dummy. Lamps, generators, batteries and beds have no job and aren't outlined;
   nor are another faction's buildings.
@@ -36,7 +37,9 @@ player's Highlight range setting (Advanced).
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Outline containers | on | Alt outlines containers and your storage buildings |
+| Outline your containers | on | Alt outlines your containers and storage buildings in green |
+| Outline free containers | on | Alt outlines the containers you can take from without stealing in blue |
+| Outline containers to steal from | on | Alt outlines the containers where a take is a theft in red |
 | Outline machines | on | Alt outlines your machines and furniture with jobs in gold |
 | Outline rentable beds | on | Alt outlines the beds you can rent in yellow (shown only on a game that names them) |
 | Alt toggles outlines | off | one Alt press shows the mod's outlines and the next hides them; the game's character outlines still need Alt held |

@@ -58,13 +58,15 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
         bool pressed = _switch.Pressed;
         if (!shown || hooks.Outline is not { } outline) return;
         bool beds = settings.RentableBeds && hooks.RentableBeds is not null;
-        if (!settings.Shown && !settings.Furniture && !beds) return;
+        if (!settings.AnyContainers && !settings.Furniture && !beds) return;
 
         var snapshot = frame.Snapshot;
         var theft = hooks.TheftContainers?.Invoke(snapshot);
         int faction = Highlights.PlayerFaction(snapshot, hooks.ViewerFaction);
         var rentable = beds ? new RentableBeds(hooks.RentableBeds!(snapshot), hooks.BedPiece!) : null;
-        var found = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, range.Objects, settings.Shown, settings.Furniture, rentable);
+        bool containers = settings.AnyContainers;
+        var near = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, range.Objects, containers, settings.Furniture, rentable);
+        var found = Shown(near, settings);
         int accepted = 0;
         foreach (var (key, kind) in found)
         {
@@ -73,6 +75,13 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
 
         if (pressed && log is not null && _logged++ < LoggedPresses) log(Describe(frame, faction, found, accepted));
     }
+
+    /// <summary>
+    /// The objects of <paramref name="near"/> whose kind <paramref name="settings"/> switches on. A container of a kind switched off stays unlit,
+    /// even when it is also a machine.
+    /// </summary>
+    public static List<(string Key, HighlightKind Kind)> Shown(List<(string Key, HighlightKind Kind)> near, ContainerColorsSettings settings) =>
+        near.FindAll(f => settings.Shows(f.Kind));
 
     /// <summary>
     /// One log line for a press: the focus, what the snapshot holds, what was found and outlined, and the first ids.
