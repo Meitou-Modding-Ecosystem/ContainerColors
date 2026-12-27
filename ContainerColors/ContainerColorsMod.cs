@@ -24,6 +24,7 @@ public sealed class ContainerColorsMod : IMod
         var settings = new ContainerColorsSettings();
         var hooks = EngineHooks.Find();
         settings.RentableBedHook = hooks.RentableBeds is not null;
+        settings.EngineToggleHook = hooks.Highlighting is not null;
         WhatsNewWindow.Add(context, context.AddSettings(settings));
 
         var range = new HighlightRange(settings);

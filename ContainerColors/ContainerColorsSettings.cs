@@ -50,10 +50,22 @@ public sealed class ContainerColorsSettings
 
     /// <summary>
     /// Whether a press of the Highlight key switches the mod's outlines on and the next switches them off, instead of showing them while it is
-    /// held. The game's own character outlines still follow the held key.
+    /// held. Hidden on a game with its own Highlight toggles setting (<see cref="EngineToggleHook"/>), which the outlines then follow.
     /// </summary>
-    [Setting("Alt toggles outlines", Hint = "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.")]
+    [Setting("Alt toggles outlines", Hint = "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.",
+        VisibleWhen = nameof(OwnToggle))]
     public bool AltToggles { get; set; }
+
+    /// <summary>
+    /// Whether the game tells mods whether its Highlight view shows (ModFrame.Highlighting, its Highlight toggles setting); set by the mod,
+    /// never shown.
+    /// </summary>
+    public bool EngineToggleHook { get; set; }
+
+    /// <summary>
+    /// Whether the mod's own Alt toggle is offered: only on a game without the Highlight toggles setting.
+    /// </summary>
+    public bool OwnToggle => !EngineToggleHook;
 
     /// <summary>
     /// Whether any kind of container is outlined.

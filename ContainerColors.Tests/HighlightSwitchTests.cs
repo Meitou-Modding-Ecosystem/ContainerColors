@@ -52,4 +52,14 @@ public sealed class HighlightSwitchTests
         Assert.False(s.Update(false, false));
         Assert.False(s.Update(false, true));
     }
+
+    /// <summary>
+    /// The mod's own toggle is offered only on a game without its own Highlight toggles setting.
+    /// </summary>
+    [Fact]
+    public void The_own_toggle_hides_where_the_game_has_one()
+    {
+        Assert.True(new ContainerColorsSettings().OwnToggle);
+        Assert.False(new ContainerColorsSettings { EngineToggleHook = true }.OwnToggle);
+    }
 }

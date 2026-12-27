@@ -42,7 +42,7 @@ player's Highlight range setting (Advanced).
 | Outline containers to steal from | on | Alt outlines the containers where a take is a theft in red |
 | Outline machines | on | Alt outlines your machines and furniture with jobs in gold |
 | Outline rentable beds | on | Alt outlines the beds you can rent in yellow (shown only on a game that names them) |
-| Alt toggles outlines | off | one Alt press shows the mod's outlines and the next hides them; the game's character outlines still need Alt held |
+| Alt toggles outlines | off | one Alt press shows the mod's outlines and the next hides them; the game's character outlines still need Alt held; hidden on a game with its own **Highlight toggles** setting (Advanced), which the outlines follow instead |
 | Highlight range | 1 | how many times the game's default Highlight range (1000) Alt reaches for the mod's outlines, 1 to 5 in steps of 0.5 |
 
 ## Engine hooks
@@ -52,6 +52,8 @@ Found by reflection (`ContainerColors/EngineHooks.cs`), so the mod loads on any 
 - `ModFrame.Outline(string, Vector4)` outlines an object for one frame (MeitouClient docs/modding.md "Object outlines"). Without it the mod
   logs once and outlines nothing.
 - `WorldSnapshot.TheftContainers` names the theft containers. Without it every other faction's container shows red.
+- `ModFrame.Highlighting` (MeitouClientSandbox PR 341, not yet upstream) says whether the game's Highlight view shows, held or toggled with its
+  Highlight toggles setting. With it the outlines follow the game and the mod's own Alt toggle is hidden.
 - `WorldSnapshot.Viewer.Faction` (Meitou 0.28.0) names your own faction, which matters in a clans game, where every clan's characters are
   player characters. Without it the faction of the first player character on screen counts as yours.
 - `WorldSnapshot.RentableBeds` names the beds the player's faction would rent, and `BedSpot.Piece` the object each bed is drawn as (MeitouClient
