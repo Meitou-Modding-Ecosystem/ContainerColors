@@ -142,6 +142,33 @@ public sealed class HighlightsTests
     }
 
     /// <summary>
+    /// Each kind has its own switch: one switched off drops only that kind's outlines, and a storage box that is also a machine stays an
+    /// unlit container rather than turning gold. All five on keeps everything; any container switch on finds containers.
+    /// </summary>
+    [Fact]
+    public void Each_kind_is_switched_on_or_off_by_its_own_setting()
+    {
+        var near = new List<(string Key, HighlightKind Kind)>
+        {
+            ("mine", HighlightKind.Own), ("ruin", HighlightKind.Free), ("shop", HighlightKind.Theft),
+            ("inn/3", HighlightKind.RentableBed), ("bench", HighlightKind.Furniture),
+        };
+        var all = new ContainerColorsSettings();
+        var noTheft = new ContainerColorsSettings { TheftContainers = false };
+        var onlyFree = new ContainerColorsSettings { Shown = false, TheftContainers = false, Furniture = false, RentableBeds = false };
+        var noContainers = new ContainerColorsSettings { Shown = false, FreeContainers = false, TheftContainers = false };
+
+        Assert.Equal(near, Outliner.Shown(near, all));
+        Assert.DoesNotContain(("shop", HighlightKind.Theft), Outliner.Shown(near, noTheft));
+        Assert.Equal(4, Outliner.Shown(near, noTheft).Count);
+        Assert.Equal([("ruin", HighlightKind.Free)], Outliner.Shown(near, onlyFree));
+        Assert.Equal([("inn/3", HighlightKind.RentableBed), ("bench", HighlightKind.Furniture)], Outliner.Shown(near, noContainers));
+
+        Assert.True(onlyFree.AnyContainers);
+        Assert.False(noContainers.AnyContainers);
+    }
+
+    /// <summary>
     /// The colours: own green, free blue, theft red, furniture gold, each at full strength.
     /// </summary>
     [Fact]
