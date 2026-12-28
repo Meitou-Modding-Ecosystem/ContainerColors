@@ -1,10 +1,16 @@
 {
-  "Outline containers": "보관함 윤곽선",
-  "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.": "Alt를 누르고 있으면 근처 보관함에 윤곽선을 그린다. 내 것은 초록, 자유롭게 가져갈 수 있는 것은 파랑, 훔치는 것은 빨강.",
+  "Outline your containers": "내 보관함 윤곽선",
+  "Alt outlines your own containers and storage buildings in green.": "Alt로 내 보관함과 저장 건물에 초록 윤곽선을 그린다.",
+  "Outline free containers": "자유로운 보관함 윤곽선",
+  "Alt outlines the containers you can take from without stealing (nobody's, a ruin's, a camp's) in blue.": "Alt로 훔치지 않고 가져갈 수 있는 보관함(주인 없는 것, 폐허의 것, 야영지의 것)에 파란 윤곽선을 그린다.",
+  "Outline containers to steal from": "훔치게 되는 보관함 윤곽선",
+  "Alt outlines the containers where taking anything is a theft in red.": "Alt로 무엇이든 가져가면 절도가 되는 보관함에 빨간 윤곽선을 그린다.",
   "Outline machines": "기계 윤곽선",
-  "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "Alt를 누르고 있으면 작업이 있는 내 기계와 가구(제작대, 연구대, 농장, 우물, 누군가 다루는 기계)와 훈련용 허수아비에 금색 윤곽선을 그린다.",
+  "Alt outlines your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies in gold.": "Alt로 작업이 있는 내 기계와 가구(제작대, 연구대, 농장, 우물, 누군가 다루는 기계)와 훈련용 허수아비에 금색 윤곽선을 그린다.",
   "Outline rentable beds": "대여 가능한 침대 윤곽선",
-  "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "Alt를 누르고 있으면 여관과 술집에서 돈을 내고 잘 수 있는 침대에 노란 윤곽선을 그린다.",
+  "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow.": "Alt로 여관과 술집에서 돈을 내고 잘 수 있는 침대에 노란 윤곽선을 그린다.",
   "Highlight range": "강조 범위",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Alt로 윤곽선을 그리는 범위를 화면 중앙 기준으로 몇 배로 늘릴지 정한다. 게임 강조 범위의 최대 5배. 범위가 넓으면 붐비는 마을에서 프레임이 떨어질 수 있다."
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Alt로 윤곽선을 그리는 범위를 화면 중앙 기준으로 몇 배로 늘릴지 정한다. 게임 강조 범위의 최대 5배. 범위가 넓으면 붐비는 마을에서 프레임이 떨어질 수 있다.",
+  "Alt toggles outlines": "Alt로 윤곽선 켜고 끄기",
+  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "Alt를 누르고 있는 대신 한 번 누르면 컨테이너, 침대, 기계의 윤곽선이 나타나고 다시 누르면 사라집니다. 캐릭터는 여전히 Alt를 누르고 있는 동안에만 윤곽선이 표시됩니다."
 }

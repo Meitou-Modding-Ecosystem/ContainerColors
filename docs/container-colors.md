@@ -18,9 +18,10 @@ steal roll and a blue one never does.
 
 ## What is outlined
 
-- With **Outline containers** on: every container within range of the camera's focus, once. A storage box that is also a machine counts as a
-  container. Your complete storage buildings (boxes, chests, shelves) in green: their items are the machine's storage, so the game lists them
-  as machines, not containers. Another faction's storage buildings (another clan's) are not outlined.
+- Containers: every container within range of the camera's focus, once, each colour by its own switch (**Outline your containers**,
+  **Outline free containers**, **Outline containers to steal from**). A storage box that is also a machine counts as a container, and stays
+  unlit when its colour is off. Your complete storage buildings (boxes, chests, shelves) in green: their items are the machine's storage, so the
+  game lists them as machines, not containers. Another faction's storage buildings (another clan's) are not outlined.
 - With **Outline machines** on: each of your complete player-built buildings with a job to assign (a machine someone works, a crafting or
   research bench, a farm, a well), and each training dummy. Lamps, generators, batteries and beds have no job and aren't outlined;
   nor are another faction's buildings.
@@ -36,9 +37,12 @@ player's Highlight range setting (Advanced).
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Outline containers | on | Alt outlines containers and your storage buildings |
+| Outline your containers | on | Alt outlines your containers and storage buildings in green |
+| Outline free containers | on | Alt outlines the containers you can take from without stealing in blue |
+| Outline containers to steal from | on | Alt outlines the containers where a take is a theft in red |
 | Outline machines | on | Alt outlines your machines and furniture with jobs in gold |
 | Outline rentable beds | on | Alt outlines the beds you can rent in yellow (shown only on a game that names them) |
+| Alt toggles outlines | off | one Alt press shows the mod's outlines and the next hides them; the game's character outlines still need Alt held; hidden on a game with its own **Highlight toggles** setting (Advanced), which the outlines follow instead |
 | Highlight range | 1 | how many times the game's default Highlight range (1000) Alt reaches for the mod's outlines, 1 to 5 in steps of 0.5 |
 
 ## Engine hooks
@@ -48,6 +52,8 @@ Found by reflection (`ContainerColors/EngineHooks.cs`), so the mod loads on any 
 - `ModFrame.Outline(string, Vector4)` outlines an object for one frame (MeitouClient docs/modding.md "Object outlines"). Without it the mod
   logs once and outlines nothing.
 - `WorldSnapshot.TheftContainers` names the theft containers. Without it every other faction's container shows red.
+- `ModFrame.Highlighting` (MeitouClientSandbox PR 341, not yet upstream) says whether the game's Highlight view shows, held or toggled with its
+  Highlight toggles setting. With it the outlines follow the game and the mod's own Alt toggle is hidden.
 - `WorldSnapshot.Viewer.Faction` (Meitou 0.28.0) names your own faction, which matters in a clans game, where every clan's characters are
   player characters. Without it the faction of the first player character on screen counts as yours.
 - `WorldSnapshot.RentableBeds` names the beds the player's faction would rent, and `BedSpot.Piece` the object each bed is drawn as (MeitouClient

@@ -4,7 +4,7 @@ using Meitou.Modding;
 namespace ContainerColors;
 
 /// <summary>
-/// The frame callback: while the Highlight key is held, outlines each container and piece of furniture <see cref="Highlights"/> finds near the
+/// The frame callback: while the Highlight key is held (or, in toggle mode, switched on by it), outlines each container and piece of furniture <see cref="Highlights"/> finds near the
 /// camera's focus in its kind's colour (docs/container-colors.md "Colours").
 /// </summary>
 public sealed class Outliner(ContainerColorsSettings settings, HighlightRange range, EngineHooks hooks, Action<string>? log = null)
@@ -15,9 +15,9 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     const int LoggedPresses = 20;
 
     /// <summary>
-    /// Whether the Highlight key was held last frame.
+    /// Whether the outlines show, from the Highlight key and the toggle setting.
     /// </summary>
-    bool _held;
+    readonly HighlightSwitch _switch = new();
 
     /// <summary>
     /// The presses logged so far.
@@ -50,21 +50,23 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     public static readonly Vector4 RentableBedColour = new(1f, 1f, 0.2f, 1);
 
     /// <summary>
-    /// Once a frame: the outlines, while the Highlight key is held and containers, beds or machines are on.
+    /// Once a frame: the outlines, while the Highlight key shows them and containers, beds or machines are on.
     /// </summary>
     public void Frame(ModFrame frame)
     {
-        bool pressed = frame.Highlight && !_held;
-        _held = frame.Highlight;
-        if (!frame.Highlight || hooks.Outline is not { } outline) return;
+        bool shown = Shown(frame);
+        bool pressed = _switch.Pressed;
+        if (!shown || hooks.Outline is not { } outline) return;
         bool beds = settings.RentableBeds && hooks.RentableBeds is not null;
-        if (!settings.Shown && !settings.Furniture && !beds) return;
+        if (!settings.AnyContainers && !settings.Furniture && !beds) return;
 
         var snapshot = frame.Snapshot;
         var theft = hooks.TheftContainers?.Invoke(snapshot);
         int faction = Highlights.PlayerFaction(snapshot, hooks.ViewerFaction);
         var rentable = beds ? new RentableBeds(hooks.RentableBeds!(snapshot), hooks.BedPiece!) : null;
-        var found = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, range.Objects, settings.Shown, settings.Furniture, rentable);
+        bool containers = settings.AnyContainers;
+        var near = Highlights.Near(snapshot, faction, theft, frame.CameraTarget, range.Objects, containers, settings.Furniture, rentable);
+        var found = Shown(near, settings);
         int accepted = 0;
         foreach (var (key, kind) in found)
         {
@@ -72,6 +74,23 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
         }
 
         if (pressed && log is not null && _logged++ < LoggedPresses) log(Describe(frame, faction, found, accepted));
+    }
+
+    /// <summary>
+    /// The objects of <paramref name="near"/> whose kind <paramref name="settings"/> switches on. A container of a kind switched off stays unlit,
+    /// even when it is also a machine.
+    /// </summary>
+    public static List<(string Key, HighlightKind Kind)> Shown(List<(string Key, HighlightKind Kind)> near, ContainerColorsSettings settings) =>
+        near.FindAll(f => settings.Shows(f.Kind));
+
+    /// <summary>
+    /// Whether the outlines show this frame: as the game's Highlight view does where the game says (its Highlight toggles setting), else from the
+    /// key and the mod's own toggle. The key's press is tracked either way, for the log.
+    /// </summary>
+    bool Shown(ModFrame frame)
+    {
+        bool own = _switch.Update(frame.Highlight, settings.AltToggles && hooks.Highlighting is null);
+        return hooks.Highlighting is { } engine ? engine(frame) : own;
     }
 
     /// <summary>

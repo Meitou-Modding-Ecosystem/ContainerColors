@@ -1,10 +1,16 @@
 {
-  "Outline containers": "容器描边",
-  "Hold Alt to outline nearby containers: yours green, free to take blue, stealing red.": "按住 Alt 为附近的容器描边：自己的为绿色，可随意拿取的为蓝色，属于偷窃的为红色。",
+  "Outline your containers": "自己的容器描边",
+  "Alt outlines your own containers and storage buildings in green.": "Alt 以绿色为你自己的容器和仓储建筑描边。",
+  "Outline free containers": "可拿取容器描边",
+  "Alt outlines the containers you can take from without stealing (nobody's, a ruin's, a camp's) in blue.": "Alt 以蓝色为可以不算偷窃地拿取的容器（无主的、废墟里的、营地里的）描边。",
+  "Outline containers to steal from": "偷窃容器描边",
+  "Alt outlines the containers where taking anything is a theft in red.": "Alt 以红色为拿取任何东西都算偷窃的容器描边。",
   "Outline machines": "机器描边",
-  "Hold Alt to outline your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies, in gold.": "按住 Alt 以金色为你有工作的机器和家具（制作台、研究台、农田、水井、有人操作的机器）以及训练假人描边。",
+  "Alt outlines your machines and furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies in gold.": "Alt 以金色为你有工作的机器和家具（制作台、研究台、农田、水井、有人操作的机器）以及训练假人描边。",
   "Outline rentable beds": "可租床位描边",
-  "Hold Alt to outline the beds you can pay to sleep in, at inns and bars, in yellow.": "按住 Alt 以黄色为旅店和酒吧里可付费睡觉的床描边。",
+  "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow.": "Alt 以黄色为旅店和酒吧里可付费睡觉的床描边。",
   "Highlight range": "高亮范围",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "将 Alt 描边距画面中心的范围放大若干倍，最多为游戏高亮范围的五倍。范围过大可能会在拥挤的城镇中降低帧率。"
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "将 Alt 描边距画面中心的范围放大若干倍，最多为游戏高亮范围的五倍。范围过大可能会在拥挤的城镇中降低帧率。",
+  "Alt toggles outlines": "Alt 切换轮廓",
+  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "按一次 Alt 显示容器、床和机器的轮廓，再按一次隐藏，无需一直按住。角色轮廓仍然只在按住 Alt 时显示。"
 }
