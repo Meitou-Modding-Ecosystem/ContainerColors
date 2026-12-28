@@ -14,9 +14,7 @@ Outline your containers, Outline free containers, Outline containers to steal fr
 
 Highlight range: how far from the middle of the view Alt reaches, from 1x to 5x the game's own range. A long range can cost frame rate in crowded towns.
 
-Alt toggles outlines: off by default. Turn it on and one press of Alt shows the outlines, the next press hides them, so you don't have to hold the key. Stealing and lock picking still need Alt held.
-
-On a game version with its own Highlight toggles setting (Settings, Advanced), the mod follows that setting instead and hides its own switch. One press of Alt then keeps characters outlined too, along with everything this mod lights up.
+Highlight toggles (Settings, Advanced, a game setting): turn it on and one press of Alt shows the outlines, the next press hides them, so you don't have to hold the key. Characters stay outlined too, along with everything this mod lights up.
 
 The mod's settings are translated into every language Kenshi and Meitou offer.
 
