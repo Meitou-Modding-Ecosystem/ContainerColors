@@ -6,11 +6,10 @@ Green: yours, your storage buildings included.
 Blue: free to take, nobody minds.
 Red: taking from it is theft.
 Gold: your furniture with jobs, like crafting and research benches, farms, wells, machines someone works and training dummies.
-Yellow: beds you can pay to sleep in at inns and bars.
 
 SETTINGS (Settings, Mods page)
 
-Outline your containers, Outline free containers, Outline containers to steal from, Outline machines and Outline rentable beds: each colour has its own on/off switch, so you can show only what you care about. All are on by default. The rentable beds switch shows on game versions that can name rentable beds.
+Outline your containers, Outline free containers, Outline containers to steal from and Outline machines: each colour has its own on/off switch, so you can show only what you care about. All are on by default.
 
 Highlight range: how far from the middle of the view Alt reaches, from 1x to 5x the game's own range. A long range can cost frame rate in crowded towns.
 
