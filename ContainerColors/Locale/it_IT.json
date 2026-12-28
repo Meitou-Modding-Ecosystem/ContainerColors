@@ -10,7 +10,5 @@
   "Outline rentable beds": "Evidenzia i letti in affitto",
   "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow.": "Alt evidenzia in giallo i letti di locande e bar in cui puoi pagare per dormire.",
   "Highlight range": "Raggio di evidenziazione",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Moltiplica la distanza dal centro della visuale entro cui Alt evidenzia le cose, fino a cinque volte il raggio di evidenziazione del gioco. Un raggio ampio può abbassare il frame rate nelle città affollate.",
-  "Alt toggles outlines": "Alt attiva e disattiva i contorni",
-  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "Premi Alt una volta per mostrare i contorni di contenitori, letti e macchine e di nuovo per nasconderli, invece di tenerlo premuto. I personaggi vengono contornati solo finché tieni premuto Alt."
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Moltiplica la distanza dal centro della visuale entro cui Alt evidenzia le cose, fino a cinque volte il raggio di evidenziazione del gioco. Un raggio ampio può abbassare il frame rate nelle città affollate."
 }

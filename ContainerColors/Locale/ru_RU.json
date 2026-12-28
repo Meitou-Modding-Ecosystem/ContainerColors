@@ -10,7 +10,5 @@
   "Outline rentable beds": "Обводить кровати внаем",
   "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow.": "Alt обводит желтым кровати в трактирах и барах, где можно заплатить за ночлег.",
   "Highlight range": "Дальность подсветки",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Во сколько раз увеличить расстояние от центра экрана, на котором Alt обводит предметы, до пяти раз больше игровой дальности подсветки. Большая дальность может снизить частоту кадров в людных городах.",
-  "Alt toggles outlines": "Alt переключает обводку",
-  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "Нажмите Alt один раз, чтобы показать обводку контейнеров, кроватей и машин, и ещё раз, чтобы скрыть её, вместо того чтобы удерживать клавишу. Персонажи по-прежнему обводятся только пока Alt удерживается."
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Во сколько раз увеличить расстояние от центра экрана, на котором Alt обводит предметы, до пяти раз больше игровой дальности подсветки. Большая дальность может снизить частоту кадров в людных городах."
 }

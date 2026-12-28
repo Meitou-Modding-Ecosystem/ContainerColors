@@ -10,7 +10,5 @@
   "Outline rentable beds": "借りられるベッドの輪郭表示",
   "Alt outlines the beds you can pay to sleep in, at inns and bars, in yellow.": "Altで宿屋や酒場でお金を払って眠れるベッドを黄色で縁取る。",
   "Highlight range": "ハイライト範囲",
-  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Altで縁取る範囲を画面中央からの距離で何倍にするか。ゲームのハイライト範囲の最大5倍。広くすると混雑した町でフレームレートが下がることがある。",
-  "Alt toggles outlines": "Altで輪郭を切り替え",
-  "Press Alt once to show the outlines of containers, beds and machines and again to hide them, instead of holding it. Characters are still outlined only while Alt is held.": "Altを押し続ける代わりに、一度押すとコンテナ、ベッド、機械の輪郭を表示し、もう一度押すと消します。キャラクターの輪郭はAltを押している間だけ表示されます。"
+  "Multiplies how far from the middle of the view Alt outlines things, up to five times the game's Highlight range. A long range can lower the frame rate in crowded towns.": "Altで縁取る範囲を画面中央からの距離で何倍にするか。ゲームのハイライト範囲の最大5倍。広くすると混雑した町でフレームレートが下がることがある。"
 }

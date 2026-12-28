@@ -31,7 +31,6 @@ public sealed class EngineHooksTests
 
         Assert.Null(hooks.Outline);
         Assert.Null(hooks.TheftContainers);
-        Assert.Null(hooks.Highlighting);
         Assert.Null(hooks.ViewerFaction);
         Assert.Null(hooks.RentableBeds);
         Assert.Null(hooks.BedPiece);
@@ -56,18 +55,6 @@ public sealed class EngineHooksTests
         Assert.Equal(4, hooks.ViewerFaction!(snapshot));
         Assert.Equal(4, Highlights.PlayerFaction(snapshot, hooks.ViewerFaction));
         Assert.Equal(-1, hooks.ViewerFaction(new WorldSnapshot(0, [])));
-    }
-
-    /// <summary>
-    /// An engine with the Highlight toggles setting (MeitouClientSandbox PR 341) has ModFrame.Highlighting found; skipped on one without it.
-    /// </summary>
-    [Fact]
-    public void The_highlight_view_is_found_where_the_engine_has_it()
-    {
-        bool has = typeof(ModFrame).GetProperty("Highlighting") is not null;
-        Assert.SkipWhen(!has, "this engine has no ModFrame.Highlighting (MeitouClientSandbox PR 341, not upstream)");
-
-        Assert.NotNull(EngineHooks.Find().Highlighting);
     }
 
     /// <summary>
