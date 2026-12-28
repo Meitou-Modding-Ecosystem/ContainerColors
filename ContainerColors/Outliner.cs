@@ -4,8 +4,8 @@ using Meitou.Modding;
 namespace ContainerColors;
 
 /// <summary>
-/// The frame callback: while the Highlight key is held (or, in toggle mode, switched on by it), outlines each container and piece of furniture <see cref="Highlights"/> finds near the
-/// camera's focus in its kind's colour (docs/container-colors.md "Colours").
+/// The frame callback: while the game's Highlight view shows (Alt held, or toggled on with the game's Highlight toggles setting), outlines each
+/// container and piece of furniture <see cref="Highlights"/> finds near the camera's focus in its kind's colour (docs/container-colors.md "Colours").
 /// </summary>
 public sealed class Outliner(ContainerColorsSettings settings, HighlightRange range, EngineHooks hooks, Action<string>? log = null)
 {
@@ -15,9 +15,9 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     const int LoggedPresses = 20;
 
     /// <summary>
-    /// Whether the outlines show, from the Highlight key and the toggle setting.
+    /// Whether the game's Highlight view showed last frame.
     /// </summary>
-    readonly HighlightSwitch _switch = new();
+    bool _shown;
 
     /// <summary>
     /// The presses logged so far.
@@ -50,12 +50,13 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     public static readonly Vector4 RentableBedColour = new(1f, 1f, 0.2f, 1);
 
     /// <summary>
-    /// Once a frame: the outlines, while the Highlight key shows them and containers, beds or machines are on.
+    /// Once a frame: the outlines, while the game's Highlight view shows and containers, beds or machines are on.
     /// </summary>
     public void Frame(ModFrame frame)
     {
-        bool shown = Shown(frame);
-        bool pressed = _switch.Pressed;
+        bool shown = frame.Highlighting;
+        bool pressed = shown && !_shown;
+        _shown = shown;
         if (!shown || hooks.Outline is not { } outline) return;
         bool beds = settings.RentableBeds && hooks.RentableBeds is not null;
         if (!settings.AnyContainers && !settings.Furniture && !beds) return;
@@ -82,16 +83,6 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     /// </summary>
     public static List<(string Key, HighlightKind Kind)> Shown(List<(string Key, HighlightKind Kind)> near, ContainerColorsSettings settings) =>
         near.FindAll(f => settings.Shows(f.Kind));
-
-    /// <summary>
-    /// Whether the outlines show this frame: as the game's Highlight view does where the game says (its Highlight toggles setting), else from the
-    /// key and the mod's own toggle. The key's press is tracked either way, for the log.
-    /// </summary>
-    bool Shown(ModFrame frame)
-    {
-        bool own = _switch.Update(frame.Highlight, settings.AltToggles && hooks.Highlighting is null);
-        return hooks.Highlighting is { } engine ? engine(frame) : own;
-    }
 
     /// <summary>
     /// One log line for a press: the focus, what the snapshot holds, what was found and outlined, and the first ids.
