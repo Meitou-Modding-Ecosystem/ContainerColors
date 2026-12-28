@@ -14,6 +14,8 @@ namespace ContainerColors;
 /// with <c>BedSpot.Piece</c> to outline the beds the player would rent. Without the first the mod outlines nothing; without the second every other
 /// faction's container counts as theft; without the third the first player character's faction counts as yours; without the last no bed is
 /// outlined.
+/// <c>ModFrame.Highlighting</c>, where the game has it, says whether its Highlight view shows (its Highlight toggles setting); the outlines then
+/// follow it.
 /// </summary>
 public sealed class EngineHooks
 {
@@ -26,6 +28,11 @@ public sealed class EngineHooks
     /// The containers a take by the player's faction would steal from; null without the hook.
     /// </summary>
     public Func<WorldSnapshot, IReadOnlySet<string>>? TheftContainers { get; }
+
+    /// <summary>
+    /// Whether the game's Highlight view shows (held, or toggled on with its Highlight toggles setting); null without the hook.
+    /// </summary>
+    public Func<ModFrame, bool>? Highlighting { get; }
 
     /// <summary>
     /// The viewer's own faction index (-1 before a game starts); null without the hook.
@@ -48,6 +55,7 @@ public sealed class EngineHooks
     public EngineHooks(Type frame, Type snapshot, Type bed)
     {
         Outline = OutlineOf(frame);
+        Highlighting = Getter<ModFrame, bool>(frame, "Highlighting");
         TheftContainers = TheftContainersOf(snapshot);
         ViewerFaction = ViewerFactionOf(snapshot);
         var rentable = Getter<WorldSnapshot, IReadOnlyDictionary<string, int>>(snapshot, "RentableBeds");
