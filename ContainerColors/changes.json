@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.7.0",
+    "lines": [
+      "Needs Meitou 0.54.0 or newer. To make Alt a toggle, turn on the game's own Highlight toggles setting (Advanced): it toggles the outlines, characters included.",
+      "The mod's own Alt toggles outlines setting is gone, replaced by the game's."
+    ]
+  },
+  {
     "version": "0.6.0",
     "lines": [
       "A new setting, Alt toggles outlines, lets one press of Alt show the outlines and the next hide them, instead of holding the key.",

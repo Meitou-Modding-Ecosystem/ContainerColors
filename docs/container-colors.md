@@ -1,6 +1,6 @@
 # Container Colors
 
-While the Highlight key (Alt by default) is held, the mod outlines the containers and usable furniture near the camera's focus, the way the
+While the game's Highlight view shows (Alt held, or toggled on with the game's **Highlight toggles** setting, Advanced), the mod outlines the containers and usable furniture near the camera's focus, the way the
 game outlines characters with Alt held, and can scale how far its own outlines reach. Pure code, no records: `ContainerColors.mod` ships empty.
 
 ## Colours
@@ -42,18 +42,17 @@ player's Highlight range setting (Advanced).
 | Outline containers to steal from | on | Alt outlines the containers where a take is a theft in red |
 | Outline machines | on | Alt outlines your machines and furniture with jobs in gold |
 | Outline rentable beds | on | Alt outlines the beds you can rent in yellow (shown only on a game that names them) |
-| Alt toggles outlines | off | one Alt press shows the mod's outlines and the next hides them; the game's character outlines still need Alt held; hidden on a game with its own **Highlight toggles** setting (Advanced), which the outlines follow instead |
 | Highlight range | 1 | how many times the game's default Highlight range (1000) Alt reaches for the mod's outlines, 1 to 5 in steps of 0.5 |
 
 ## Engine hooks
 
-Found by reflection (`ContainerColors/EngineHooks.cs`), so the mod loads on any game from its floor:
+The floor is Meitou 0.54.0: the outlines show exactly when the game's Highlight view does (`ModFrame.Highlighting`, called directly), so the
+game's **Highlight toggles** setting makes Alt a toggle for the mod's outlines and the characters' together. The rest are found by reflection
+(`ContainerColors/EngineHooks.cs`), so the mod loads on any game from its floor:
 
 - `ModFrame.Outline(string, Vector4)` outlines an object for one frame (MeitouClient docs/modding.md "Object outlines"). Without it the mod
   logs once and outlines nothing.
 - `WorldSnapshot.TheftContainers` names the theft containers. Without it every other faction's container shows red.
-- `ModFrame.Highlighting` (MeitouClientSandbox PR 341, not yet upstream) says whether the game's Highlight view shows, held or toggled with its
-  Highlight toggles setting. With it the outlines follow the game and the mod's own Alt toggle is hidden.
 - `WorldSnapshot.Viewer.Faction` (Meitou 0.28.0) names your own faction, which matters in a clans game, where every clan's characters are
   player characters. Without it the faction of the first player character on screen counts as yours.
 - `WorldSnapshot.RentableBeds` names the beds the player's faction would rent, and `BedSpot.Piece` the object each bed is drawn as (MeitouClient
@@ -61,7 +60,7 @@ Found by reflection (`ContainerColors/EngineHooks.cs`), so the mod loads on any 
 
 ## Log
 
-The first 20 Alt presses of a session each write one line to `log.txt`: the player faction, the focus, how many containers, buildings and machines the snapshot holds, how many objects were found and outlined, and the first five ids.
+The first 20 times a session's Highlight view turns on each write one line to `log.txt`: the player faction, the focus, how many containers, buildings and machines the snapshot holds, how many objects were found and outlined, and the first five ids.
 
 ## What's new
 
