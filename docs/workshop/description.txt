@@ -1,6 +1,24 @@
 It's hard enough picking out the loot chests from the dusty world of Kenshi normally, it's harder when shadows and raytracing make everything look so realistically desolate. If you're like me and your wife doesn't let you pick out your own pants because 'that's not black, that's navy', then this mod is for you!
 
-Hold Alt to outline the containers near your view. Green: yours. Blue: free to take, nobody minds. Red: taking from it is theft. Gold: furniture with jobs, like crafting and research benches, farms and training dummies.
+Hold Alt and the containers near the middle of your view light up by who owns them:
+
+Green: yours, your storage buildings included.
+Blue: free to take, nobody minds.
+Red: taking from it is theft.
+Gold: your furniture with jobs, like crafting and research benches, farms, wells, machines someone works and training dummies.
+Yellow: beds you can pay to sleep in at inns and bars.
+
+SETTINGS (Settings, Mods page)
+
+Outline your containers, Outline free containers, Outline containers to steal from, Outline machines and Outline rentable beds: each colour has its own on/off switch, so you can show only what you care about. All are on by default. The rentable beds switch shows on game versions that can name rentable beds.
+
+Highlight range: how far from the middle of the view Alt reaches, from 1x to 5x the game's own range. A long range can cost frame rate in crowded towns.
+
+Alt toggles outlines: off by default. Turn it on and one press of Alt shows the outlines, the next press hides them, so you don't have to hold the key. Stealing and lock picking still need Alt held.
+
+On a game version with its own Highlight toggles setting (Settings, Advanced), the mod follows that setting instead and hides its own switch. One press of Alt then keeps characters outlined too, along with everything this mod lights up.
+
+The mod's settings are translated into every language Kenshi and Meitou offer.
 
 A Meitou code mod.
 
