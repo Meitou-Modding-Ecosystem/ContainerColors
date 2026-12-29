@@ -24,7 +24,13 @@ public sealed class ContainerColorsMod : IMod
         var settings = new ContainerColorsSettings();
         var hooks = EngineHooks.Find();
         settings.RentableBedHook = hooks.RentableBeds is not null;
+        settings.FillHook = OutlineFill.Available;
         WhatsNewWindow.Add(context, context.AddSettings(settings));
+
+        OutlineFill.Settings = settings;
+        OutlineFill.Log = context.Log;
+        OutlineFill.NoteEngineSetting(settings, context.Log);
+        if (OutlineFill.Available) context.Harmony.PatchAll(typeof(ContainerColorsMod).Assembly);
 
         var range = new HighlightRange(settings);
         if (hooks.Outline is null)
