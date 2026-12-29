@@ -10,7 +10,7 @@ namespace ContainerColors.Tests;
 public sealed class OutlineFillTests
 {
     /// <summary>
-    /// The pinned engine's outline shader has the tint statement, and the rewrite puts a discard in front of it; a shader without it is left alone.
+    /// The pinned engine's outline shader has the tint statement exactly once (a second would leave the rewrite unsure which it took), and the rewrite puts a discard in front of it; a shader without it is left alone.
     /// </summary>
     [Fact]
     public void The_rewrite_takes_the_tint_out_of_the_pinned_shader()
@@ -20,6 +20,7 @@ public sealed class OutlineFillTests
 
         string? plain = OutlineFill.WithoutTint(fragment);
 
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(fragment, System.Text.RegularExpressions.Regex.Escape(OutlineFill.TintStatement)));
         Assert.NotNull(plain);
         Assert.Contains("discard; " + OutlineFill.TintStatement, plain);
         Assert.Null(OutlineFill.WithoutTint("void main() { }"));

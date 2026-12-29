@@ -57,7 +57,8 @@ whose shader tints the visible inside in the outline's colour. With **Outline fi
 through a second renderer whose shader has a `discard` before the tint (`ContainerColors/OutlineFill.cs`; the text is rewritten by a prefix on
 `LegacyProgram.Create` while that renderer is built), so the setting takes effect at once. Where the shader lacks the tint statement the mod
 logs once and the tint stays. On a game with its own **Outline tint** setting (Advanced, MeitouClientSandbox PR 349, not yet upstream) the
-mod patches nothing and hides its setting.
+mod patches nothing and hides its setting; a player who had Outline fill off gets a log line pointing to it. The tint-free copy owns only its
+shader program and is rebuilt if the game's renderer moves to another device.
 
 ## Engine hooks
 

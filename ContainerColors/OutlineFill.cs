@@ -76,6 +76,11 @@ public static class OutlineFill
     static object? s_plain;
 
     /// <summary>
+    /// The device <see cref="s_plain"/> was built on: a game renderer on another device (a new one) gets a new copy.
+    /// </summary>
+    static object? s_plainGpu;
+
+    /// <summary>
     /// Whether building it failed (the shader lacks <see cref="TintStatement"/>): the tint then stays.
     /// </summary>
     static bool s_failed;
@@ -91,6 +96,14 @@ public static class OutlineFill
     /// </summary>
     [ThreadStatic]
     static bool s_rewrote;
+
+    /// <summary>
+    /// On a game with its own Outline tint setting, tells a player who had turned Outline fill off where the setting is now.
+    /// </summary>
+    public static void NoteEngineSetting(ContainerColorsSettings settings, Action<string> log)
+    {
+        if (EngineSetting && !settings.Fill) log("this game has its own Outline tint setting (Advanced): turn it off there; the mod's Outline fill is hidden");
+    }
 
     #endregion
 
@@ -137,18 +150,25 @@ public static class OutlineFill
     }
 
     /// <summary>
-    /// The renderer without the tint, built on <paramref name="game"/>'s device the first time; null when the shader could not be rewritten.
+    /// The renderer without the tint, built on <paramref name="game"/>'s device the first time and again when that device changes (the old copy
+    /// disposed: it owns only its shader program); null when the shader could not be rewritten.
     /// </summary>
     static object? Plain(object game)
     {
-        if (s_plain is not null) return s_plain;
+        object? gpu = GpuField!.GetValue(game);
+        if (s_plain is not null && ReferenceEquals(gpu, s_plainGpu)) return s_plain;
 
+        (s_plain as IDisposable)?.Dispose();
+        s_plain = null;
         s_building = true;
         s_rewrote = false;
         try
         {
-            object? plain = Activator.CreateInstance(RendererType!, GpuField!.GetValue(game));
+            object? plain = Activator.CreateInstance(RendererType!, gpu);
+            s_plainGpu = gpu;
             if (s_rewrote) return s_plain = plain;
+
+            (plain as IDisposable)?.Dispose();
         }
         finally
         {
