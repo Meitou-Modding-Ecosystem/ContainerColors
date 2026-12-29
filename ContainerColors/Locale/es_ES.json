@@ -34,5 +34,7 @@
   "Red amount": "Cantidad de rojo",
   "Green amount": "Cantidad de verde",
   "Blue amount": "Cantidad de azul",
-  "0 to 255.": "De 0 a 255."
+  "0 to 255.": "De 0 a 255.",
+  "Outline fill": "Relleno del contorno",
+  "Tints the visible part of everything outlined, characters and buildings included, in the outline's colour. Off keeps only the outline.": "Tiñe del color del contorno la parte visible de todo lo contorneado, personajes y edificios incluidos. Desactivado deja solo el contorno."
 }

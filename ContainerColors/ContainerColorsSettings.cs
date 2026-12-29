@@ -49,6 +49,19 @@ public sealed class ContainerColorsSettings
     public double RangeScale { get; set; } = HighlightRange.MinScale;
 
     /// <summary>
+    /// Whether the visible insides of outlined characters, buildings and objects are tinted in the outline's colour (the game's look). Off keeps
+    /// only the outline (<see cref="OutlineFill"/>). Shown only on a game where the mod can do it (<see cref="FillHook"/>).
+    /// </summary>
+    [Setting("Outline fill", Hint = "Tints the visible part of everything outlined, characters and buildings included, in the outline's colour. Off keeps only the outline.",
+        VisibleWhen = nameof(FillHook))]
+    public bool Fill { get; set; } = true;
+
+    /// <summary>
+    /// Whether the mod can turn the fill off on this game (OutlineFill.Available); set by the mod, never shown.
+    /// </summary>
+    public bool FillHook { get; set; }
+
+    /// <summary>
     /// How strongly the outlines show, in percent: 100 is the game's strongest outline.
     /// </summary>
     [Setting("Outline strength", Hint = "How strongly the outlines show, from faint at 10 to the game's strongest at 100.",

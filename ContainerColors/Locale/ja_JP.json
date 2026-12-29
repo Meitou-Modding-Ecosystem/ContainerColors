@@ -34,5 +34,7 @@
   "Red amount": "赤の量",
   "Green amount": "緑の量",
   "Blue amount": "青の量",
-  "0 to 255.": "0から255。"
+  "0 to 255.": "0から255。",
+  "Outline fill": "縁取りの塗り",
+  "Tints the visible part of everything outlined, characters and buildings included, in the outline's colour. Off keeps only the outline.": "縁取られたものすべて（キャラクターや建物を含む）の見えている部分を縁取りの色で染める。オフにすると縁取りだけが残る。"
 }
