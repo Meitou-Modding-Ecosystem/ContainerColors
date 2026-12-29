@@ -1,6 +1,6 @@
 It's hard enough picking out the loot chests from the dusty world of Kenshi normally, it's harder when shadows and raytracing make everything look so realistically desolate. If you're like me and your wife doesn't let you pick out your own pants because 'that's not black, that's navy', then this mod is for you!
 
-Hold Alt and the containers near the middle of your view light up by who owns them:
+Hold Alt and the containers near the middle of your view light up by who owns them (these are the default colours):
 
 Green: yours, your storage buildings included.
 Blue: free to take, nobody minds.
@@ -10,6 +10,8 @@ Gold: your furniture with jobs, like crafting and research benches, farms, wells
 SETTINGS (Settings, Mods page)
 
 Outline your containers, Outline free containers, Outline containers to steal from and Outline machines: each colour has its own on/off switch, so you can show only what you care about. All are on by default.
+
+Colours: pick each kind's colour from ten, or mix your own with red, green and blue sliders. Outline strength: from faint to full; full is how the outlines always looked.
 
 Highlight range: how far from the middle of the view Alt reaches, from 1x to 5x the game's own range. A long range can cost frame rate in crowded towns.
 
