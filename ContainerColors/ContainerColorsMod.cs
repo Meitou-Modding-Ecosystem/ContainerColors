@@ -29,6 +29,7 @@ public sealed class ContainerColorsMod : IMod
 
         OutlineFill.Settings = settings;
         OutlineFill.Log = context.Log;
+        OutlineFill.NoteEngineSetting(settings, context.Log);
         if (OutlineFill.Available) context.Harmony.PatchAll(typeof(ContainerColorsMod).Assembly);
 
         var range = new HighlightRange(settings);
