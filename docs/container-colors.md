@@ -5,6 +5,8 @@ game outlines characters with Alt held, and can scale how far its own outlines r
 
 ## Colours
 
+The colours below are the defaults; each kind's colour and the outlines' strength are settings ("Settings").
+
 | Colour | What |
 | --- | --- |
 | Green | a container of your faction |
@@ -37,12 +39,15 @@ player's Highlight range setting (Advanced).
 
 | Setting | Default | Effect |
 | --- | --- | --- |
-| Outline your containers | on | Alt outlines your containers and storage buildings in green |
-| Outline free containers | on | Alt outlines the containers you can take from without stealing in blue |
-| Outline containers to steal from | on | Alt outlines the containers where a take is a theft in red |
-| Outline machines | on | Alt outlines your machines and furniture with jobs in gold |
-| Outline rentable beds | on | Alt outlines the beds you can rent in yellow (shown only on a game that names them) |
+| Outline your containers | on | Alt outlines your containers and storage buildings |
+| Outline free containers | on | Alt outlines the containers you can take from without stealing |
+| Outline containers to steal from | on | Alt outlines the containers where a take is a theft |
+| Outline machines | on | Alt outlines your machines and furniture with jobs |
+| Outline rentable beds | on | Alt outlines the beds you can rent (shown only on a game that names them) |
 | Highlight range | 1 | how many times the game's default Highlight range (1000) Alt reaches for the mod's outlines, 1 to 5 in steps of 0.5 |
+| Outline strength | 100 | the outlines' alpha in percent (`ModFrame.Outline`'s strength), 10 to 100 in steps of 5; 100 is the engine's strongest |
+| **Colours**: Your containers, Free containers, Containers to steal from, Machines, Rentable beds | Green, Blue, Red, Gold, Yellow | each kind's colour: Green, Blue, Red, Gold, Yellow, White, Orange, Purple, Pink, Cyan or Custom (`OutlineColours.Named`); the beds' row only on a game that names them |
+| Red amount, Green amount, Blue amount | the kind's default colour | under a kind set to Custom: its colour, each 0 to 255 in steps of 5 |
 
 ## Engine hooks
 

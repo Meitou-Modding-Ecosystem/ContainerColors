@@ -5,7 +5,7 @@ namespace ContainerColors;
 
 /// <summary>
 /// The frame callback: while the game's Highlight view shows (Alt held, or toggled on with the game's Highlight toggles setting), outlines each
-/// container and piece of furniture <see cref="Highlights"/> finds near the camera's focus in its kind's colour (docs/container-colors.md "Colours").
+/// container and piece of furniture <see cref="Highlights"/> finds near the camera's focus in its kind's colour and the strength set (OutlineColours).
 /// </summary>
 public sealed class Outliner(ContainerColorsSettings settings, HighlightRange range, EngineHooks hooks, Action<string>? log = null)
 {
@@ -23,31 +23,6 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
     /// The presses logged so far.
     /// </summary>
     int _logged;
-
-    /// <summary>
-    /// A container of the player's faction: green.
-    /// </summary>
-    public static readonly Vector4 OwnColour = new(0.4f, 1f, 0.5f, 1);
-
-    /// <summary>
-    /// A container taken from without stealing (nobody's, a ruin's, a camp's, an ally's that sets no crime): blue.
-    /// </summary>
-    public static readonly Vector4 FreeColour = new(0.45f, 0.75f, 1f, 1);
-
-    /// <summary>
-    /// A container whose take would be a theft: red.
-    /// </summary>
-    public static readonly Vector4 TheftColour = new(1f, 0.3f, 0.22f, 1);
-
-    /// <summary>
-    /// Furniture to use (a crafting bench, a machine, a bed, a training dummy): gold.
-    /// </summary>
-    public static readonly Vector4 FurnitureColour = new(1f, 0.82f, 0.4f, 1);
-
-    /// <summary>
-    /// A bed the player would pay rent to sleep in: yellow.
-    /// </summary>
-    public static readonly Vector4 RentableBedColour = new(1f, 1f, 0.2f, 1);
 
     /// <summary>
     /// Once a frame: the outlines, while the game's Highlight view shows and containers, beds or machines are on.
@@ -71,7 +46,7 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
         int accepted = 0;
         foreach (var (key, kind) in found)
         {
-            if (outline(frame, key, ColourOf(kind))) accepted++;
+            if (outline(frame, key, OutlineColours.Of(kind, settings))) accepted++;
         }
 
         if (pressed && log is not null && _logged++ < LoggedPresses) log(Describe(frame, faction, found, accepted));
@@ -95,16 +70,4 @@ public sealed class Outliner(ContainerColorsSettings settings, HighlightRange ra
         return $"alt: faction {faction}, focus ({focus.X:0}, {focus.Y:0}, {focus.Z:0}), {snapshot.Containers.Count} containers, " +
             $"{snapshot.Buildings.Count} buildings, {snapshot.Machines.Count} machines; {found.Count} found, {accepted} outlined: {first}";
     }
-
-    /// <summary>
-    /// The outline colour of <paramref name="kind"/>.
-    /// </summary>
-    public static Vector4 ColourOf(HighlightKind kind) => kind switch
-    {
-        HighlightKind.Own => OwnColour,
-        HighlightKind.Free => FreeColour,
-        HighlightKind.Theft => TheftColour,
-        HighlightKind.RentableBed => RentableBedColour,
-        _ => FurnitureColour,
-    };
 }
