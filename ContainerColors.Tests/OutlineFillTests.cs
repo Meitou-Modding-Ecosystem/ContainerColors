@@ -15,7 +15,7 @@ public sealed class OutlineFillTests
     [Fact]
     public void The_rewrite_takes_the_tint_out_of_the_pinned_shader()
     {
-        var renderer = AccessTools.TypeByName("Meitou.Game.Rendering.Overlays.HoverOutlineRenderer");
+        var renderer = typeof(Meitou.Game.Rendering.Overlays.HoverOutlineRenderer);
         string fragment = (string)AccessTools.Field(renderer, "Fragment").GetValue(null)!;
 
         string? plain = OutlineFill.WithoutTint(fragment);
