@@ -45,9 +45,19 @@ player's Highlight range setting (Advanced).
 | Outline machines | on | Alt outlines your machines and furniture with jobs |
 | Outline rentable beds | on | Alt outlines the beds you can rent (shown only on a game that names them) |
 | Highlight range | 1 | how many times the game's default Highlight range (1000) Alt reaches for the mod's outlines, 1 to 5 in steps of 0.5 |
+| Outline fill | on | off: no tint inside any outline (characters, buildings, the mod's objects), only the outline; shown only where the mod can do it ("Outline fill") |
 | Outline strength | 100 | the outlines' alpha in percent (`ModFrame.Outline`'s strength), 10 to 100 in steps of 5; 100 is the engine's strongest |
 | **Colours**: Your containers, Free containers, Containers to steal from, Machines, Rentable beds | Green, Blue, Red, Gold, Yellow | each kind's colour: Green, Blue, Red, Gold, Yellow, White, Orange, Purple, Pink, Cyan or Custom (`OutlineColours.Named`); the beds' row only on a game that names them |
 | Red amount, Green amount, Blue amount | the kind's default colour | under a kind set to Custom: its colour, each 0 to 255 in steps of 5 |
+
+## Outline fill
+
+The game draws every outline (hover, Highlight key, selected building, `ModFrame.Outline`) through one renderer (`HoverOutlineRenderer`),
+whose shader tints the visible inside in the outline's colour. With **Outline fill** off, a Harmony prefix on its `Record` draws the frame
+through a second renderer whose shader has a `discard` before the tint (`ContainerColors/OutlineFill.cs`; the text is rewritten by a prefix on
+`LegacyProgram.Create` while that renderer is built), so the setting takes effect at once. Where the shader lacks the tint statement the mod
+logs once and the tint stays. On a game with its own **Outline tint** setting (Advanced, MeitouClientSandbox PR 349, not yet upstream) the
+mod patches nothing and hides its setting.
 
 ## Engine hooks
 

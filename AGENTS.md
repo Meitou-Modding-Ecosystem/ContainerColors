@@ -77,4 +77,5 @@ A `needs-release` label means the merged change only reaches players after promo
   newest upstream tag (`engine-update.yml`).
 - The floor is 0.54.0: the outlines follow `ModFrame.Highlighting` (the game's Highlight toggles setting), called directly. Found by
   reflection in `ContainerColors/EngineHooks.cs`: `ModFrame.Outline`, `WorldSnapshot.TheftContainers`, `WorldSnapshot.Viewer` (upstream), and
-  `WorldSnapshot.RentableBeds` with `BedSpot.Piece` for rentable beds (MeitouClientSandbox PR 258, not yet upstream).
+  `WorldSnapshot.RentableBeds` with `BedSpot.Piece` for rentable beds (MeitouClientSandbox PR 258, not yet upstream). `OutlineFill.cs` patches the engine's outline renderer with Harmony
+  (docs "Outline fill") until the engine's Outline tint setting (MeitouClientSandbox PR 349) is released; it steps aside where that exists.

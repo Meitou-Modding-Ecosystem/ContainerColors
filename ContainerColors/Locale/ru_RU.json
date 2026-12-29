@@ -34,5 +34,7 @@
   "Red amount": "Доля красного",
   "Green amount": "Доля зеленого",
   "Blue amount": "Доля синего",
-  "0 to 255.": "От 0 до 255."
+  "0 to 255.": "От 0 до 255.",
+  "Outline fill": "Заливка обводки",
+  "Tints the visible part of everything outlined, characters and buildings included, in the outline's colour. Off keeps only the outline.": "Окрашивает видимую часть всего обведенного, включая персонажей и здания, в цвет обводки. Если выключено, остается только обводка."
 }

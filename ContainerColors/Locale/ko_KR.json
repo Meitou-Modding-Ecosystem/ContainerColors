@@ -34,5 +34,7 @@
   "Red amount": "빨강 양",
   "Green amount": "초록 양",
   "Blue amount": "파랑 양",
-  "0 to 255.": "0에서 255."
+  "0 to 255.": "0에서 255.",
+  "Outline fill": "윤곽선 채우기",
+  "Tints the visible part of everything outlined, characters and buildings included, in the outline's colour. Off keeps only the outline.": "윤곽선이 그려진 모든 것(캐릭터와 건물 포함)의 보이는 부분을 윤곽선 색으로 물들인다. 끄면 윤곽선만 남는다."
 }

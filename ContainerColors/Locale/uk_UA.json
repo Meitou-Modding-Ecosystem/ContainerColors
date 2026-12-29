@@ -34,5 +34,7 @@
   "Red amount": "Частка червоного",
   "Green amount": "Частка зеленого",
   "Blue amount": "Частка синього",
-  "0 to 255.": "Від 0 до 255."
+  "0 to 255.": "Від 0 до 255.",
+  "Outline fill": "Заливка обведення",
+  "Tints the visible part of everything outlined, characters and buildings included, in the outline's colour. Off keeps only the outline.": "Зафарбовує видиму частину всього обведеного, разом із персонажами й будівлями, у колір обведення. Якщо вимкнено, лишається тільки обведення."
 }

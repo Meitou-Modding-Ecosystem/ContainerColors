@@ -13,6 +13,8 @@ Outline your containers, Outline free containers, Outline containers to steal fr
 
 Colours: pick each kind's colour from ten, or mix your own with red, green and blue sliders. Outline strength: from faint to full; full is how the outlines always looked.
 
+Outline fill: turn it off to keep only the outlines, without the tint over characters, buildings and containers.
+
 Highlight range: how far from the middle of the view Alt reaches, from 1x to 5x the game's own range. A long range can cost frame rate in crowded towns.
 
 Highlight toggles (Settings, Advanced, a game setting): turn it on and one press of Alt shows the outlines, the next press hides them, so you don't have to hold the key. Characters stay outlined too, along with everything this mod lights up.

@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.9.0",
+    "lines": [
+      "A new Outline fill setting keeps the outlines but takes away the tint over the outlined characters, buildings and containers."
+    ]
+  },
+  {
     "version": "0.8.0",
     "lines": [
       "Each kind of outline has its own colour setting: pick one of ten colours or mix your own with red, green and blue sliders.",
