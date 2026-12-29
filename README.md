@@ -1,12 +1,14 @@
 # Container Colors
 
 Hold Alt and the containers near the middle of the view light up by who owns them: yours green, free to take blue, stealing red. Your
-furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies light up gold. Beds you can rent at inns and bars light up yellow. Each kind has its own switch, a slider makes Alt reach up to five times as far for them, each kind's colour and the outlines' strength are settings, and the game's Highlight toggles setting (Meitou 0.54.0, the mod's floor) makes Alt a toggle instead of a key to hold. A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient)
+furniture with jobs (crafting and research benches, farms, wells, machines someone works) and training dummies light up gold. Beds you can rent at inns and bars light up yellow. Each kind has its own switch, a slider makes Alt reach up to five times as far for them, each kind's colour, the outlines' strength and the tint inside them are settings, and the game's Highlight toggles setting (Meitou 0.54.0, the mod's floor) makes Alt a toggle instead of a key to hold. A [MeitouClient](https://github.com/Meitou-Modding-Ecosystem/MeitouClient)
 code mod, GPL-3.0-or-later. How it works: [docs/container-colors.md](docs/container-colors.md).
 
 - Build and run locally with Visual Studio, VS Code or the terminal (this repo's engine or the installed launcher, deployed to the game): [docs/play.md](docs/play.md).
 - Setting up the repos on your machine: [docs/local-development.md](docs/local-development.md).
 - Instructing agents on a change that spans repos: [docs/agents-across-repos.md](docs/agents-across-repos.md).
+- Publishing each release to Nexus Mods too (optional, with the author's own key; Actions, "Check Nexus setup" checks it):
+  [GutenStructure docs/nexus-mods.md](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/nexus-mods.md).
 - Agent rules for the engine pin, versions, CI and releases: [CLAUDE.md](CLAUDE.md) (same as `AGENTS.md`); step-by-step procedures:
   `.claude/skills/meitou-engine-release`.
 - Checking a built mod against the newest Meitou release (CI does it on every PR): [docs/refcheck.md](docs/refcheck.md).

@@ -34,5 +34,7 @@
   "Red amount": "Part de rouge",
   "Green amount": "Part de vert",
   "Blue amount": "Part de bleu",
-  "0 to 255.": "De 0 à 255."
+  "0 to 255.": "De 0 à 255.",
+  "Outline fill": "Remplissage du contour",
+  "Tints the visible part of everything outlined, characters and buildings included, in the outline's colour. Off keeps only the outline.": "Teinte de la couleur du contour la partie visible de tout ce qui est contouré, personnages et bâtiments compris. Désactivé ne garde que le contour."
 }

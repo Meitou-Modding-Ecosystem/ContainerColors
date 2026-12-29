@@ -34,5 +34,7 @@
   "Red amount": "红色量",
   "Green amount": "绿色量",
   "Blue amount": "蓝色量",
-  "0 to 255.": "0 到 255。"
+  "0 to 255.": "0 到 255。",
+  "Outline fill": "描边填充",
+  "Tints the visible part of everything outlined, characters and buildings included, in the outline's colour. Off keeps only the outline.": "将所有被描边之物（包括角色和建筑）的可见部分染上描边的颜色。关闭时只保留描边。"
 }
