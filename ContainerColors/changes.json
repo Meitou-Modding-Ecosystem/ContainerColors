@@ -1,5 +1,12 @@
 [
   {
+    "version": "0.8.0",
+    "lines": [
+      "Each kind of outline has its own colour setting: pick one of ten colours or mix your own with red, green and blue sliders.",
+      "A new Outline strength setting makes the outlines fainter. 100 keeps them as they were."
+    ]
+  },
+  {
     "version": "0.7.0",
     "lines": [
       "Needs Meitou 0.54.0 or newer. To make Alt a toggle, turn on the game's own Highlight toggles setting (Advanced): it toggles the outlines, characters included.",
