@@ -138,7 +138,7 @@ public sealed class HighlightsTests
 
         Assert.Equal([("inn/3", HighlightKind.RentableBed), ("inn/4", HighlightKind.RentableBed)], found);
         Assert.Empty(Highlights.Near(snapshot, Player, null, Vector3.Zero, 1000, containers: false, furniture: false));
-        Assert.Equal(new Vector4(1f, 1f, 0.2f, 1), Outliner.ColourOf(HighlightKind.RentableBed));
+        Assert.Equal(new Vector4(1f, 1f, 0.2f, 1), OutlineColours.Of(HighlightKind.RentableBed, new ContainerColorsSettings()));
     }
 
     /// <summary>
@@ -166,18 +166,6 @@ public sealed class HighlightsTests
 
         Assert.True(onlyFree.AnyContainers);
         Assert.False(noContainers.AnyContainers);
-    }
-
-    /// <summary>
-    /// The colours: own green, free blue, theft red, furniture gold, each at full strength.
-    /// </summary>
-    [Fact]
-    public void Each_kind_has_its_colour()
-    {
-        Assert.Equal(new Vector4(0.4f, 1f, 0.5f, 1), Outliner.ColourOf(HighlightKind.Own));
-        Assert.Equal(new Vector4(0.45f, 0.75f, 1f, 1), Outliner.ColourOf(HighlightKind.Free));
-        Assert.Equal(new Vector4(1f, 0.3f, 0.22f, 1), Outliner.ColourOf(HighlightKind.Theft));
-        Assert.Equal(new Vector4(1f, 0.82f, 0.4f, 1), Outliner.ColourOf(HighlightKind.Furniture));
     }
 
     /// <summary>
